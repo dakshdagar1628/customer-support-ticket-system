@@ -154,7 +154,7 @@ Add your screenshots to `screenshots/` (see `docs/SCREENSHOTS.md`), then show th
 
 ```
 ![Dashboard](screenshots/01_dashboard.png)
-![Ticket detail](screenshots/03_ticket_detail.png)
+![Ticket detail](screenshots/02_ticket_detail.png)
 ```
 
 ## Known limitations

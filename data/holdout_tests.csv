@@ -1,0 +1,31 @@
+ticket_id,message,expected_category,expected_priority
+H01,Our checkout has been completely broken since last night and we are losing sales every hour.,Technical Issue,Critical
+H02,The mobile app freezes on the login screen after the latest update.,Technical Issue,Medium
+H03,Reports are taking over five minutes to generate. It was much faster before.,Technical Issue,Medium
+H04,I get a blank white screen when I open the analytics tab. Other tabs are fine.,Technical Issue,Medium
+H05,The tooltip text on the pricing page has a spelling mistake.,Technical Issue,Low
+H06,Our API integration stopped returning data and the entire system is not responding for all our users.,Technical Issue,Critical
+H07,I was overcharged on my last invoice and I need a corrected bill before our audit tomorrow.,Billing,High
+H08,Where can I find the receipt for my payment made on 3 November?,Billing,Low
+H09,I have been charged again even though I cancelled my plan last month.,Billing,High
+H10,Someone has stolen my card details and made purchases through your site.,Billing,Critical
+H11,Can you explain the extra processing fee on my subscription bill?,Billing,Medium
+H12,My refund has still not arrived after three weeks.,Billing,High
+H13,I am unable to sign in to the portal and I have a presentation to the board in 30 minutes.,Account Access,High
+H14,How do I update the email address linked to my profile?,Account Access,Low
+H15,My account was accessed by an unknown person and my saved cards were used.,Account Access,Critical
+H16,The password reset link takes me to an error page.,Account Access,Medium
+H17,I would like to add two more team members to our workspace.,Account Access,Low
+H18,"I keep getting logged out every few minutes, it is really annoying.",Account Access,Medium
+H19,Does your platform support single sign-on with Microsoft accounts?,Product/Service Query,Low
+H20,How much does the Pro plan cost for a team of 25 people?,Product/Service Query,Low
+H21,We are evaluating your product for our hospital chain and need a security compliance document before Monday.,Product/Service Query,Medium
+H22,Is there a free trial available for the premium features?,Product/Service Query,Low
+H23,Can I upgrade my plan in the middle of the billing cycle?,Product/Service Query,Low
+H24,"The new onboarding tutorial was really helpful, great work team.",General Feedback,Low
+H25,Honestly the support response times have been disappointing lately.,General Feedback,Low
+H26,It would be nice to have keyboard shortcuts in the editor.,General Feedback,Low
+H27,I am extremely frustrated. This is my fourth complaint and nobody has called me back.,General Feedback,Medium
+H28,"Awesome update, the dashboard feels much faster now!",General Feedback,Low
+H29,pls help cant open my invoice its showing eror,Technical Issue,Medium
+H30,"URGENT!!! my payment failed but money was cut from my bank, need refund NOW",Billing,High

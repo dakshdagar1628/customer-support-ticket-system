@@ -1,0 +1,13 @@
+ticket_id,message,expected_category,expected_priority
+X01,"Hi, my payment of 2,499 went through but I did not get any confirmation email or invoice.",Billing,Medium
+X02,The app freezes whenever I try to export my report.,Technical Issue,Medium
+X03,I was never told about the extra fee on my bill. This is unfair and I want my money back.,Billing,Medium
+X04,"Can't sign in since morning, I keep getting an invalid credentials message.",Account Access,Medium
+X05,Is there a student discount on your Pro plan?,Product/Service Query,Low
+X06,Your website is down again!! Nobody on my team can work.,Technical Issue,Critical
+X07,"Thank you so much, the new dashboard is excellent.",General Feedback,Low
+X08,I received a bill for a subscription I never signed up for. Please investigate.,Billing,Medium
+X09,My login works on laptop but the mobile app keeps logging me out.,Account Access,Medium
+X10,Do you integrate with Slack and Google Calendar?,Product/Service Query,Low
+X11,Someone used my card on your platform without my permission.,Billing,Critical
+X12,Please delete my account and all my personal data.,Account Access,Medium

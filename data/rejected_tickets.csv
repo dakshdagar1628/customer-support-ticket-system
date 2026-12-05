@@ -1,0 +1,3 @@
+ticket_id,customer_email,message,reject_reason
+T044,imran.qureshi@example.com,,blank message
+T043,rahul.saxena@example.com,I was charged twice for my monthly subscription. Please refund the extra amount as soon as possible.,duplicate ticket

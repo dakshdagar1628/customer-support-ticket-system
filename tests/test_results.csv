@@ -1,0 +1,43 @@
+id,area,test,input,expected,actual,result
+D01,Data,Missing file,data/nope.csv,Clear error message,File not found: data\nope.csv,PASS
+D02,Data,Empty file,empty .csv file,Clear error message,File is empty: empty.csv,PASS
+D03,Data,Missing columns,file with only 2 columns,Error naming missing columns,"Missing required columns: ['received_date', 'customer_name', 'customer_email', 'channel', 'status']",PASS
+D04,Data,Blank message,T044 (message empty),Rejected: blank message,blank message,PASS
+D05,Data,Exact duplicate ticket,T043 = copy of T011,Rejected: duplicate,duplicate ticket,PASS
+D06,Data,Missing received date,T048 (date empty),"Kept, flagged missing_date","kept, data_issue=missing_date",PASS
+D07,Data,Signature noise removed,T015 '...Sent from my iPhone',No 'iphone' in clean text,how do i change the billing date for my subscription,PASS
+D08,Data,Symbols and spaces removed,T042 '   Suggestion!!!  ... :)   ',Plain lowercase text,suggestion it would be helpful to have a tutorial video for new users,PASS
+D09,Data,Invalid email,email = 'not-an-email',Rejected: invalid email,invalid customer_email,PASS
+D10,Data,Missing customer name,name = '',Rejected: missing name,missing customer_name,PASS
+D11,Data,Repeated ticket id,two rows with id TX,Second one rejected,duplicate ticket_id,PASS
+D12,Data,HTML and links removed,'<b>Hello&nbsp;World</b> http://x.com','hello world','hello world',PASS
+D13,Data,Only symbols in message,':) !!!',Rejected: empty after cleaning,empty after cleaning,PASS
+C01,Classifier,Spelling mistakes,"'cant loggin to my acount, pasword not wrking pls help'",Account Access / Medium,Account Access / Medium,PASS
+C02,Classifier,Unclear short message,'Not working. Please help.',Unclear + manual review,"Unclear, review=True",PASS
+C03,Classifier,Mixed topics,'charged twice and cannot log in',Billing (tie-break) + flagged,"Billing, review=True (Unclear + Urgent)",PASS
+C04,Classifier,Critical ticket goes to human,'Someone hacked my account...',Critical + Urgent flag,"Critical, review=Urgent",PASS
+C05,Classifier,Calm wording,"'...Not urgent, whenever you can'",Not High,Low,PASS
+C06,Classifier,Question cannot be High,'tell me today whether premium plan includes support',"Query, not High",Product/Service Query / Medium,PASS
+C07,Classifier,Empty input does not crash,None,Unclear + flagged,"Unclear, review=True",PASS
+C08,Classifier,Very long message,'error ' x 2500,"No crash, Technical Issue","Technical Issue (12,500 chars)",PASS
+C09,Classifier,Shouting and symbols,'URGENT!!! my payment failed...',Billing / High,Billing / High,PASS
+C10,Classifier,Never changes status (no auto-close),all 46 clean tickets,All statuses unchanged,46 of 46 statuses unchanged,PASS
+C11,Classifier,Every ticket has a reason,all 46 clean tickets,Reason text for all,46 of 46 have a reason,PASS
+C12,Classifier,All Critical are flagged,all 46 clean tickets,0 unflagged Critical,0 Critical tickets without review flag,PASS
+C13,Classifier,Typo in keyword (password),'my pasword reset link is not wrking',Account Access,Account Access / Medium,PASS
+C14,Classifier,Several typos in one message,'i was chrged twise for my subscripton and need a refnd',Billing / High,Billing / Low,KNOWN LIMIT
+C15,Classifier,Typos in a priority word (locked),'my acount is lockd and i cannot sing in',Account Access / High,Account Access / Medium,KNOWN LIMIT
+A01,Accuracy,46 sample tickets (tuned set),labels.csv,Category and priority at least 90%,"category 100.0%, priority 100.0%",PASS
+A02,Accuracy,30 fresh tickets (fair test),holdout_tests.csv,Category and priority at least 80%,"category 93.3%, priority 93.3%",PASS
+U01,Dashboard,Page loads,open app,"No errors, 46 tickets","errors=[], tickets=46",PASS
+U02,Dashboard,Wrong password,support_exec / wrong,Login refused,['Wrong username or password.'],PASS
+U03,Dashboard,Viewer is read-only,viewer login,"No edit form, no add section","role=viewer, edit boxes=0, add section=0",PASS
+U04,Dashboard,Manual correction saved,editor changes top ticket to Low,Saved; AI suggestion kept; marked reviewed,"T001: priority Critical -> Low, AI suggestion kept = Critical",PASS
+U05,Dashboard,Invalid corrections refused,"bad category, priority, status, ticket id",All 4 refused,Invalid category: Nope | Invalid priority: Urgent | Invalid status: Done | Unknown ticket: T999,PASS
+U06,Dashboard,Priority filter,filter = Critical,Only Critical rows,priorities shown: ['🔴 Critical'],PASS
+U07,Dashboard,Add a new ticket,form: website down message,Added and classified Critical,added T049: Technical Issue / Critical,PASS
+U08,Dashboard,Duplicate new ticket refused,same email + same message again,Not added: duplicate,Not added: duplicate of an existing ticket,PASS
+U09,Dashboard,CSV upload with bad rows,"4 rows: 1 good, 3 bad","1 added, 3 rejected with reasons","added 1, rejected 3: ['invalid customer_email', 'missing customer_name', 'blank message']",PASS
+U10,Dashboard,No auto-reply or auto-close code,scan all source files,No email/reply/close calls,forbidden calls found: [],PASS
+U11,Dashboard,Missing classified file,delete classified_tickets.csv,App rebuilds it,"rebuilt=True, errors=[]",PASS
+U12,Dashboard,Review flag clears after human check,save a flagged ticket unchanged,Flag removed,T002: needs_review True -> False,PASS

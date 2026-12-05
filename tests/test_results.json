@@ -1,0 +1,434 @@
+{
+  "tests": [
+    {
+      "id": "D01",
+      "area": "Data",
+      "test": "Missing file",
+      "input": "data/nope.csv",
+      "expected": "Clear error message",
+      "actual": "File not found: data\\nope.csv",
+      "result": "PASS"
+    },
+    {
+      "id": "D02",
+      "area": "Data",
+      "test": "Empty file",
+      "input": "empty .csv file",
+      "expected": "Clear error message",
+      "actual": "File is empty: empty.csv",
+      "result": "PASS"
+    },
+    {
+      "id": "D03",
+      "area": "Data",
+      "test": "Missing columns",
+      "input": "file with only 2 columns",
+      "expected": "Error naming missing columns",
+      "actual": "Missing required columns: ['received_date', 'customer_name', 'customer_email', 'channel', 'status']",
+      "result": "PASS"
+    },
+    {
+      "id": "D04",
+      "area": "Data",
+      "test": "Blank message",
+      "input": "T044 (message empty)",
+      "expected": "Rejected: blank message",
+      "actual": "blank message",
+      "result": "PASS"
+    },
+    {
+      "id": "D05",
+      "area": "Data",
+      "test": "Exact duplicate ticket",
+      "input": "T043 = copy of T011",
+      "expected": "Rejected: duplicate",
+      "actual": "duplicate ticket",
+      "result": "PASS"
+    },
+    {
+      "id": "D06",
+      "area": "Data",
+      "test": "Missing received date",
+      "input": "T048 (date empty)",
+      "expected": "Kept, flagged missing_date",
+      "actual": "kept, data_issue=missing_date",
+      "result": "PASS"
+    },
+    {
+      "id": "D07",
+      "area": "Data",
+      "test": "Signature noise removed",
+      "input": "T015 '...Sent from my iPhone'",
+      "expected": "No 'iphone' in clean text",
+      "actual": "how do i change the billing date for my subscription",
+      "result": "PASS"
+    },
+    {
+      "id": "D08",
+      "area": "Data",
+      "test": "Symbols and spaces removed",
+      "input": "T042 '   Suggestion!!!  ... :)   '",
+      "expected": "Plain lowercase text",
+      "actual": "suggestion it would be helpful to have a tutorial video for new users",
+      "result": "PASS"
+    },
+    {
+      "id": "D09",
+      "area": "Data",
+      "test": "Invalid email",
+      "input": "email = 'not-an-email'",
+      "expected": "Rejected: invalid email",
+      "actual": "invalid customer_email",
+      "result": "PASS"
+    },
+    {
+      "id": "D10",
+      "area": "Data",
+      "test": "Missing customer name",
+      "input": "name = ''",
+      "expected": "Rejected: missing name",
+      "actual": "missing customer_name",
+      "result": "PASS"
+    },
+    {
+      "id": "D11",
+      "area": "Data",
+      "test": "Repeated ticket id",
+      "input": "two rows with id TX",
+      "expected": "Second one rejected",
+      "actual": "duplicate ticket_id",
+      "result": "PASS"
+    },
+    {
+      "id": "D12",
+      "area": "Data",
+      "test": "HTML and links removed",
+      "input": "'<b>Hello&nbsp;World</b> http://x.com'",
+      "expected": "'hello world'",
+      "actual": "'hello world'",
+      "result": "PASS"
+    },
+    {
+      "id": "D13",
+      "area": "Data",
+      "test": "Only symbols in message",
+      "input": "':) !!!'",
+      "expected": "Rejected: empty after cleaning",
+      "actual": "empty after cleaning",
+      "result": "PASS"
+    },
+    {
+      "id": "C01",
+      "area": "Classifier",
+      "test": "Spelling mistakes",
+      "input": "'cant loggin to my acount, pasword not wrking pls help'",
+      "expected": "Account Access / Medium",
+      "actual": "Account Access / Medium",
+      "result": "PASS"
+    },
+    {
+      "id": "C02",
+      "area": "Classifier",
+      "test": "Unclear short message",
+      "input": "'Not working. Please help.'",
+      "expected": "Unclear + manual review",
+      "actual": "Unclear, review=True",
+      "result": "PASS"
+    },
+    {
+      "id": "C03",
+      "area": "Classifier",
+      "test": "Mixed topics",
+      "input": "'charged twice and cannot log in'",
+      "expected": "Billing (tie-break) + flagged",
+      "actual": "Billing, review=True (Unclear + Urgent)",
+      "result": "PASS"
+    },
+    {
+      "id": "C04",
+      "area": "Classifier",
+      "test": "Critical ticket goes to human",
+      "input": "'Someone hacked my account...'",
+      "expected": "Critical + Urgent flag",
+      "actual": "Critical, review=Urgent",
+      "result": "PASS"
+    },
+    {
+      "id": "C05",
+      "area": "Classifier",
+      "test": "Calm wording",
+      "input": "'...Not urgent, whenever you can'",
+      "expected": "Not High",
+      "actual": "Low",
+      "result": "PASS"
+    },
+    {
+      "id": "C06",
+      "area": "Classifier",
+      "test": "Question cannot be High",
+      "input": "'tell me today whether premium plan includes support'",
+      "expected": "Query, not High",
+      "actual": "Product/Service Query / Medium",
+      "result": "PASS"
+    },
+    {
+      "id": "C07",
+      "area": "Classifier",
+      "test": "Empty input does not crash",
+      "input": "None",
+      "expected": "Unclear + flagged",
+      "actual": "Unclear, review=True",
+      "result": "PASS"
+    },
+    {
+      "id": "C08",
+      "area": "Classifier",
+      "test": "Very long message",
+      "input": "'error ' x 2500",
+      "expected": "No crash, Technical Issue",
+      "actual": "Technical Issue (12,500 chars)",
+      "result": "PASS"
+    },
+    {
+      "id": "C09",
+      "area": "Classifier",
+      "test": "Shouting and symbols",
+      "input": "'URGENT!!! my payment failed...'",
+      "expected": "Billing / High",
+      "actual": "Billing / High",
+      "result": "PASS"
+    },
+    {
+      "id": "C10",
+      "area": "Classifier",
+      "test": "Never changes status (no auto-close)",
+      "input": "all 46 clean tickets",
+      "expected": "All statuses unchanged",
+      "actual": "46 of 46 statuses unchanged",
+      "result": "PASS"
+    },
+    {
+      "id": "C11",
+      "area": "Classifier",
+      "test": "Every ticket has a reason",
+      "input": "all 46 clean tickets",
+      "expected": "Reason text for all",
+      "actual": "46 of 46 have a reason",
+      "result": "PASS"
+    },
+    {
+      "id": "C12",
+      "area": "Classifier",
+      "test": "All Critical are flagged",
+      "input": "all 46 clean tickets",
+      "expected": "0 unflagged Critical",
+      "actual": "0 Critical tickets without review flag",
+      "result": "PASS"
+    },
+    {
+      "id": "C13",
+      "area": "Classifier",
+      "test": "Typo in keyword (password)",
+      "input": "'my pasword reset link is not wrking'",
+      "expected": "Account Access",
+      "actual": "Account Access / Medium",
+      "result": "PASS"
+    },
+    {
+      "id": "C14",
+      "area": "Classifier",
+      "test": "Several typos in one message",
+      "input": "'i was chrged twise for my subscripton and need a refnd'",
+      "expected": "Billing / High",
+      "actual": "Billing / Low",
+      "result": "KNOWN LIMIT"
+    },
+    {
+      "id": "C15",
+      "area": "Classifier",
+      "test": "Typos in a priority word (locked)",
+      "input": "'my acount is lockd and i cannot sing in'",
+      "expected": "Account Access / High",
+      "actual": "Account Access / Medium",
+      "result": "KNOWN LIMIT"
+    },
+    {
+      "id": "A01",
+      "area": "Accuracy",
+      "test": "46 sample tickets (tuned set)",
+      "input": "labels.csv",
+      "expected": "Category and priority at least 90%",
+      "actual": "category 100.0%, priority 100.0%",
+      "result": "PASS"
+    },
+    {
+      "id": "A02",
+      "area": "Accuracy",
+      "test": "30 fresh tickets (fair test)",
+      "input": "holdout_tests.csv",
+      "expected": "Category and priority at least 80%",
+      "actual": "category 93.3%, priority 93.3%",
+      "result": "PASS"
+    },
+    {
+      "id": "U01",
+      "area": "Dashboard",
+      "test": "Page loads",
+      "input": "open app",
+      "expected": "No errors, 46 tickets",
+      "actual": "errors=[], tickets=46",
+      "result": "PASS"
+    },
+    {
+      "id": "U02",
+      "area": "Dashboard",
+      "test": "Wrong password",
+      "input": "support_exec / wrong",
+      "expected": "Login refused",
+      "actual": "['Wrong username or password.']",
+      "result": "PASS"
+    },
+    {
+      "id": "U03",
+      "area": "Dashboard",
+      "test": "Viewer is read-only",
+      "input": "viewer login",
+      "expected": "No edit form, no add section",
+      "actual": "role=viewer, edit boxes=0, add section=0",
+      "result": "PASS"
+    },
+    {
+      "id": "U04",
+      "area": "Dashboard",
+      "test": "Manual correction saved",
+      "input": "editor changes top ticket to Low",
+      "expected": "Saved; AI suggestion kept; marked reviewed",
+      "actual": "T001: priority Critical -> Low, AI suggestion kept = Critical",
+      "result": "PASS"
+    },
+    {
+      "id": "U05",
+      "area": "Dashboard",
+      "test": "Invalid corrections refused",
+      "input": "bad category, priority, status, ticket id",
+      "expected": "All 4 refused",
+      "actual": "Invalid category: Nope | Invalid priority: Urgent | Invalid status: Done | Unknown ticket: T999",
+      "result": "PASS"
+    },
+    {
+      "id": "U06",
+      "area": "Dashboard",
+      "test": "Priority filter",
+      "input": "filter = Critical",
+      "expected": "Only Critical rows",
+      "actual": "priorities shown: ['🔴 Critical']",
+      "result": "PASS"
+    },
+    {
+      "id": "U07",
+      "area": "Dashboard",
+      "test": "Add a new ticket",
+      "input": "form: website down message",
+      "expected": "Added and classified Critical",
+      "actual": "added T049: Technical Issue / Critical",
+      "result": "PASS"
+    },
+    {
+      "id": "U08",
+      "area": "Dashboard",
+      "test": "Duplicate new ticket refused",
+      "input": "same email + same message again",
+      "expected": "Not added: duplicate",
+      "actual": "Not added: duplicate of an existing ticket",
+      "result": "PASS"
+    },
+    {
+      "id": "U09",
+      "area": "Dashboard",
+      "test": "CSV upload with bad rows",
+      "input": "4 rows: 1 good, 3 bad",
+      "expected": "1 added, 3 rejected with reasons",
+      "actual": "added 1, rejected 3: ['invalid customer_email', 'missing customer_name', 'blank message']",
+      "result": "PASS"
+    },
+    {
+      "id": "U10",
+      "area": "Dashboard",
+      "test": "No auto-reply or auto-close code",
+      "input": "scan all source files",
+      "expected": "No email/reply/close calls",
+      "actual": "forbidden calls found: []",
+      "result": "PASS"
+    },
+    {
+      "id": "U11",
+      "area": "Dashboard",
+      "test": "Missing classified file",
+      "input": "delete classified_tickets.csv",
+      "expected": "App rebuilds it",
+      "actual": "rebuilt=True, errors=[]",
+      "result": "PASS"
+    },
+    {
+      "id": "U12",
+      "area": "Dashboard",
+      "test": "Review flag clears after human check",
+      "input": "save a flagged ticket unchanged",
+      "expected": "Flag removed",
+      "actual": "T002: needs_review True -> False",
+      "result": "PASS"
+    }
+  ],
+  "accuracy": {
+    "sample46": {
+      "n": 46,
+      "category": 100.0,
+      "priority": 100.0,
+      "within1": 100.0
+    },
+    "extra12": {
+      "n": 12,
+      "category": 100.0,
+      "priority": 100.0,
+      "within1": 100.0
+    },
+    "holdout30": {
+      "n": 30,
+      "category": 93.3,
+      "priority": 93.3,
+      "within1": 100.0
+    }
+  },
+  "known_errors": [
+    {
+      "id": "H03",
+      "message": "Reports are taking over five minutes to generate. It was much faster before.",
+      "expected": "Technical Issue / Medium",
+      "got": "Unclear / Low",
+      "flagged": true,
+      "review_type": "Unclear",
+      "keywords": "none",
+      "signals": "none"
+    },
+    {
+      "id": "H11",
+      "message": "Can you explain the extra processing fee on my subscription bill?",
+      "expected": "Billing / Medium",
+      "got": "Billing / Low",
+      "flagged": false,
+      "review_type": "",
+      "keywords": "bill, subscription, fee",
+      "signals": "none"
+    },
+    {
+      "id": "H23",
+      "message": "Can I upgrade my plan in the middle of the billing cycle?",
+      "expected": "Product/Service Query / Low",
+      "got": "Billing / Low",
+      "flagged": true,
+      "review_type": "Unclear",
+      "keywords": "billing, bill",
+      "signals": "none"
+    }
+  ]
+}

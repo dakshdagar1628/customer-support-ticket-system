@@ -148,14 +148,7 @@ The 93% is probably optimistic: the tickets and the rules were written by the sa
 `data/tickets.csv` has 48 fictional tickets: 42 normal ones across the five categories, plus 6 deliberately messy ones (a duplicate, a blank message, typos, a vague message, mixed topics, a missing date). After cleaning, 46 tickets remain and 2 are rejected.
 All names are invented and all emails end in `@example.com`.
 
-## Screenshots
 
-Add your screenshots to `screenshots/` (see `docs/SCREENSHOTS.md`), then show them here:
-
-```
-![Dashboard](screenshots/01_dashboard.png)
-![Ticket detail](screenshots/02_ticket_detail.png)
-```
 
 ## Known limitations
 

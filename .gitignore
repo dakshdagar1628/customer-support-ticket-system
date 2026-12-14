@@ -4,3 +4,4 @@ data/corrections.csv
 .venv/
 *.pyc
 data/incoming_tickets.csv
+data/response_reviews.csv

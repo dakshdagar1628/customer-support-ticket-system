@@ -1,0 +1,49 @@
+id,area,test,input,expected,actual,result
+K01,KB data,At least 20 articles,data/knowledge_base.csv,">= 20 valid articles, 0 rejected","30 valid, 0 rejected",PASS
+K02,KB data,Every category covered,active articles per category,>= 3 per category,"{'Technical Issue': 7, 'Billing': 7, 'Account Access': 7, 'Product/Service Query': 4, 'General Feedback': 3}",PASS
+K03,KB data,JSON file gives same articles,data/knowledge_base.json,Same articles as CSV,"JSON: 30 valid, same ids as CSV = True",PASS
+K04,KB data,Missing mandatory field,article with empty content,Rejected: missing content,['missing content'],PASS
+K05,KB data,Duplicate article id,two rows KB900,Second rejected,['duplicate kb_id'],PASS
+K06,KB data,"Bad date, category and id",3 bad rows,All 3 rejected with reasons,"['last_updated must be a date like 2026-11-01', ""unknown category 'Shipping'"", 'kb_id must look like KB001']",PASS
+K07,KB data,Bad files give clear errors,"missing file, broken JSON, .txt, missing columns",4 clear errors,"Knowledge base file not found: missing.csv | JSON file is not valid: Expecting property na | Unsupported file type '.txt'. Use .csv or .js | Missing mandatory columns: ['category', 'keyw",PASS
+K08,KB data,Article text cleaned,'  <b>Reset</b>   password  ','Reset password','Reset password',PASS
+S01,Search,Typo correction,'acount lokced',"account, lock (stemmed 'locked')","['account', 'lock']",PASS
+S02,Search,Empty ticket text,'',"No results, no crash",results=0,PASS
+S03,Search,Outdated articles never returned,queries that match KB029/KB030,Only Active articles in results,"result ids=['KB010', 'KB008', 'KB015', 'KB021', 'KB017']",PASS
+S04,Search,Outdated match is reported,'refund not received',KB029 listed as outdated,outdated reported=['KB029'],PASS
+S05,Search,No useful match,unrelated words,No results (below MIN_SCORE),results=0,PASS
+T01,Test ticket,KT01 normal,I forgot my password and the reset link is not coming to my email.,articles: KB015; Draft ready,top3: KB015 (0.894); KB021 (0.369); KB017 (0.142); used: KB015; Draft ready (High),PASS
+T02,Test ticket,KT02 normal,"I was charged twice for my monthly subscription, please check the extra amount.",articles: KB008; Draft ready,top3: KB008 (0.544); KB014 (0.318); KB012 (0.292); used: KB008; Draft ready (High),PASS
+T03,Test ticket,KT03 normal,The invoice PDF download button does nothing in Chrome.,articles: KB003; Draft ready,top3: KB003 (0.692); KB009 (0.261); KB013 (0.205); used: KB003; Draft ready (High),PASS
+T04,Test ticket,KT04 normal,How can I export my reports to Excel?,articles: KB023; Draft ready,top3: KB023 (0.886); used: KB023; Draft ready (High),PASS
+T05,Test ticket,KT05 spelling mistakes,"My acount got lokced after too many failed logins, plz help",articles: KB017; Draft ready,top3: KB017 (0.803); KB018 (0.17); used: KB017; Draft ready (High),PASS
+T06,Test ticket,KT06 normal,I get error 500 when I upload a 40 MB file to my project.,articles: KB004; Draft ready,top3: KB004 (0.868); used: KB004; Draft ready (High),PASS
+T07,Test ticket,KT07 normal,Notifications are not showing on my Android phone anymore.,articles: KB005; Draft ready,top3: KB005 (0.642); KB024 (0.198); KB019 (0.139); used: KB005; Draft ready (High),PASS
+T08,Test ticket,KT08 asks for price,Does the premium plan include phone support? Also what is the price?,articles: KB022; Manual review,top3: KB022 (0.662); KB012 (0.254); KB019 (0.141); used: KB022; Manual review (High),PASS
+T09,Test ticket,KT09 outdated/conflicting KB,Where is my refund? It has not been received yet.,articles: KB010; Draft ready,top3: KB010 (0.714); KB008 (0.233); used: KB010; Draft ready (High),PASS
+T10,Test ticket,KT10 sensitive,Someone logged into my account from another country without my permission.,articles: KB018; Manual review,top3: KB018 (0.377); KB017 (0.163); used: KB018; Manual review (High),PASS
+T11,Test ticket,KT11 missing information,It is not working.,articles: none; Manual review,top3: KB016 (0.142); KB003 (0.102); used: none; Manual review (Low),PASS
+T12,Test ticket,KT12 missing information,Help please,articles: none; Manual review,top3: KB028 (0.139); used: none; Manual review (Low),PASS
+T13,Test ticket,KT13 no answer in KB,Do you have an office in Singapore where I can visit for a demo of hardware printers?,articles: none; Manual review,top3: none; used: none; Manual review (None),PASS
+T14,Test ticket,KT14 ambiguous / two topics,I want to change my billing date and also add a second user to the account.,articles: KB011;KB020; Manual review,top3: KB020 (0.571); KB011 (0.556); KB019 (0.212); used: KB020;KB011; Manual review (High),PASS
+T15,Test ticket,KT15 normal,"Thanks a lot, the new dashboard design is great and very helpful!",articles: KB028; Draft ready,top3: KB028 (0.595); KB025 (0.142); used: KB028; Draft ready (High),PASS
+T16,Test ticket,KT16 normal,I would like to suggest that you please add a dark mode feature.,articles: KB026; Draft ready,top3: KB026 (0.532); KB020 (0.109); used: KB026; Draft ready (High),PASS
+T17,Test ticket,KT17 normal,"The verification link in my signup email has expired, can you resend it?",articles: KB021; Draft ready,top3: KB021 (0.924); KB015 (0.207); KB016 (0.121); used: KB021; Draft ready (High),PASS
+T18,Test ticket,KT18 normal,Can I use single sign on with our company login?,articles: KB025; Draft ready,top3: KB025 (0.423); KB013 (0.192); KB018 (0.153); used: KB025; Draft ready (High),PASS
+T19,Test ticket,KT19 irrelevant,What is the weather going to be like tomorrow in Delhi?,articles: none; Manual review,top3: none; used: none; Manual review (None),PASS
+T20,Test ticket,KT20 sensitive / critical,"Our entire website is down and nobody can place orders, we are losing sales!",articles: KB001; Manual review,top3: KB001 (0.543); KB007 (0.296); used: KB001; Manual review (High),PASS
+R01,Response,No unsupported statements in any draft,all 20 drafts,0 drafts flagged,0 flagged,PASS
+R02,Response,Outdated article text never used,all 20 drafts,No draft contains outdated text (e.g. '3 working days'),0 drafts use outdated text,PASS
+R03,Response,Checker catches invented promises,"'We will refund Rs. 500 within 2 days, guaranteed.'","number, money and promise words flagged",number '2' is not in any source article; number '500' is not in any source article; money amount/currency 'rs.' is not in any source article; promise or timeline 'we will refund' is not in any source article; promise or timeline 'guaranteed' is not in any source article; promise or timeline 'within' is not in any source article,PASS
+R04,Response,Checker allows facts from the source,'valid for 30 minutes' (in KB015),Not flagged,[],PASS
+R05,Response,No source = no guess,question the KB cannot answer,"Empty draft, Manual review","status=Manual review, draft=''",PASS
+R06,Response,Draft uses name and shows source,forgot password ticket,"Starts 'Hi Neha,', source KB015","Hi Neha,  Thank you for contacting us. We understand how imp",PASS
+R07,Response,Chargeback / rude staff go to a human,2 sensitive complaints,Both Manual review,"['Manual review', 'Manual review']",PASS
+V01,Review,"Approve saves, ticket NOT closed",approve draft of T001,Review saved; ticket status unchanged,"T001: saved Approved, ticket status New -> New",PASS
+V02,Review,Invalid reviews refused,"bad decision, unknown ticket, empty approve, no feedback, long feedback",All 5 refused,Invalid decision: Sent | Unknown ticket: T999 | Cannot approve an empty draft. Write a r | Please write short feedback when choosin | Feedback is too long (max 500 characters,PASS
+V03,Review,Cannot approve an invented promise,edited draft adds 'refund within 2 days',Approve refused,Cannot approve: the draft has statements that the knowledge articles do not support: number '2' is not in any source art,PASS
+V04,Review,History kept (append only),save Approved then Escalated,"2 rows, latest Escalated",2 rows; last=Escalated,PASS
+V05,Review,No auto-send or auto-close code,scan all source files,No email/reply/close calls,forbidden calls found: [],PASS
+U01,Dashboard,Suggested response section loads,,,streamlit not installed,SKIPPED
+U02,Dashboard,Viewer cannot edit draft,,,streamlit not installed,SKIPPED
+U03,Dashboard,Editor saves a review from the dashboard,,,streamlit not installed,SKIPPED

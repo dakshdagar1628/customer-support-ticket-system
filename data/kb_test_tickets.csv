@@ -1,0 +1,21 @@
+test_id,customer_name,message,case_type,expected_kb_ids,expected_outcome
+KT01,Ravi Kumar,I forgot my password and the reset link is not coming to my email.,normal,KB015,Draft ready
+KT02,Asha Rao,"I was charged twice for my monthly subscription, please check the extra amount.",normal,KB008,Draft ready
+KT03,Imran Ali,The invoice PDF download button does nothing in Chrome.,normal,KB003,Draft ready
+KT04,Neelam Gupta,How can I export my reports to Excel?,normal,KB023,Draft ready
+KT05,Farhan Shaikh,"My acount got lokced after too many failed logins, plz help",spelling mistakes,KB017,Draft ready
+KT06,Gita Iyer,I get error 500 when I upload a 40 MB file to my project.,normal,KB004,Draft ready
+KT07,Kiran Bose,Notifications are not showing on my Android phone anymore.,normal,KB005,Draft ready
+KT08,Om Prakash,Does the premium plan include phone support? Also what is the price?,asks for price,KB022,Manual review
+KT09,Ruchi Shah,Where is my refund? It has not been received yet.,outdated/conflicting KB,KB010,Draft ready
+KT10,Tarun Mehta,Someone logged into my account from another country without my permission.,sensitive,KB018,Manual review
+KT11,Leela Nair,It is not working.,missing information,,Manual review
+KT12,Sameer Khan,Help please,missing information,,Manual review
+KT13,Pallavi Joshi,Do you have an office in Singapore where I can visit for a demo of hardware printers?,no answer in KB,,Manual review
+KT14,Arvind Pillai,I want to change my billing date and also add a second user to the account.,ambiguous / two topics,KB011;KB020,Manual review
+KT15,Megha Kapoor,"Thanks a lot, the new dashboard design is great and very helpful!",normal,KB028,Draft ready
+KT16,Yusuf Qureshi,I would like to suggest that you please add a dark mode feature.,normal,KB026,Draft ready
+KT17,Bina Das,"The verification link in my signup email has expired, can you resend it?",normal,KB021,Draft ready
+KT18,Harish Menon,Can I use single sign on with our company login?,normal,KB025,Draft ready
+KT19,Sunita Verma,What is the weather going to be like tomorrow in Delhi?,irrelevant,,Manual review
+KT20,Rakesh Sinha,"Our entire website is down and nobody can place orders, we are losing sales!",sensitive / critical,KB001,Manual review

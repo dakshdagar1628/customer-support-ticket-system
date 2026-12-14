@@ -1,0 +1,236 @@
+test_id,case_type,message,category,priority,expected_kb_ids,top3,top1_correct,expected_in_top3,sources_used,confidence,expected_outcome,status,outcome_correct,unsupported,uses_outdated_text,review_reasons,notes,draft
+KT01,normal,I forgot my password and the reset link is not coming to my email.,Account Access,Medium,KB015,KB015 (0.894); KB021 (0.369); KB017 (0.142),True,True,KB015,High,Draft ready,Draft ready,True,0,False,,outdated article KB030 ('Forgot password (old process)') also matched; it was NOT used (replaced by KB015),"Hi Ravi,
+
+Thank you for contacting us. We understand how important it is to get into your account.
+
+Here is what our help article ""Forgot password / reset link"" says:
+- Click Forgot password on the login page and enter your registered email address.
+- The reset link is valid for 30 minutes.
+- If the email does not arrive, check your spam folder and make sure the email address is spelled correctly.
+
+If this does not solve the problem, please reply to this message with more details and our team will check it.
+
+Regards,
+Customer Support Team"
+KT02,normal,"I was charged twice for my monthly subscription, please check the extra amount.",Billing,High,KB008,KB008 (0.544); KB014 (0.318); KB012 (0.292),True,True,KB008,High,Draft ready,Draft ready,True,0,False,,similar words used for search (spelling / word form): monthly -> month,"Hi Asha,
+
+Thank you for contacting us. We understand billing questions are important.
+
+Here is what our help article ""Charged twice or unknown charge"" says:
+- Duplicate or extra charges are checked by our billing team.
+- Please share the invoice numbers or the last four digits of the card and the dates of the charges.
+- Do not share your full card number.
+- Any refund decision is made by the billing team after they review the payments.
+
+If this does not solve the problem, please reply to this message with more details and our team will check it.
+
+Regards,
+Customer Support Team"
+KT03,normal,The invoice PDF download button does nothing in Chrome.,Billing,Low,KB003,KB003 (0.692); KB009 (0.261); KB013 (0.205),True,True,KB003,High,Draft ready,Draft ready,True,0,False,,,"Hi Imran,
+
+Thank you for contacting us. Sorry for the trouble you are facing.
+
+Here is what our help article ""Invoice PDF download not working"" says:
+- If the invoice PDF download button does nothing, check that pop-ups are allowed for our site in your browser settings.
+- Clear the browser cache and try again, or use another browser such as Firefox or Edge.
+- You can also open Billing > Invoices and use the Email copy option.
+
+If this does not solve the problem, please reply to this message with more details and our team will check it.
+
+Regards,
+Customer Support Team"
+KT04,normal,How can I export my reports to Excel?,Product/Service Query,Low,KB023,KB023 (0.886),True,True,KB023,High,Draft ready,Draft ready,True,0,False,,,"Hi Neelam,
+
+Thank you for contacting us. Thanks for your interest in our product.
+
+Here is what our help article ""Exporting reports to Excel"" says:
+- Reports can be exported from Reports > Export.
+- Choose Excel (XLSX) or CSV as the format.
+- Large exports are prepared in the background and a download link appears in your notifications.
+
+If this does not solve the problem, please reply to this message with more details and our team will check it.
+
+Regards,
+Customer Support Team"
+KT05,spelling mistakes,"My acount got lokced after too many failed logins, plz help",Account Access,Low,KB017,KB017 (0.803); KB018 (0.17),True,True,KB017,High,Draft ready,Draft ready,True,0,False,,"similar words used for search (spelling / word form): acount -> account, lokced -> locked","Hi Farhan,
+
+Thank you for contacting us. We understand how important it is to get into your account.
+
+Here is what our help article ""Account locked after failed logins"" says:
+- For security, an account is locked after several failed login attempts.
+- Wait 15 minutes and then use Forgot password to set a new password.
+- If the account is still locked, our support team can unlock it after confirming you are the account owner.
+
+If this does not solve the problem, please reply to this message with more details and our team will check it.
+
+Regards,
+Customer Support Team"
+KT06,normal,I get error 500 when I upload a 40 MB file to my project.,Technical Issue,Medium,KB004,KB004 (0.868),True,True,KB004,High,Draft ready,Draft ready,True,0,False,,,"Hi Gita,
+
+Thank you for contacting us. Sorry for the trouble you are facing.
+
+Here is what our help article ""Error 500 when uploading files"" says:
+- An Error 500 during upload usually means the file is larger than the allowed size or has an unsupported format.
+- Supported formats are PDF, DOCX, XLSX, PNG and JPG, and the size limit is 25 MB per file.
+- Rename the file without special characters and upload it again.
+- If the error continues, share the file type and size with us.
+
+If this does not solve the problem, please reply to this message with more details and our team will check it.
+
+Regards,
+Customer Support Team"
+KT07,normal,Notifications are not showing on my Android phone anymore.,Technical Issue,Medium,KB005,KB005 (0.642); KB024 (0.198); KB019 (0.139),True,True,KB005,High,Draft ready,Draft ready,True,0,False,,,"Hi Kiran,
+
+Thank you for contacting us. Sorry for the trouble you are facing.
+
+Here is what our help article ""Notifications not showing on phone"" says:
+- Open your phone settings and check that notifications are allowed for our app.
+- In the app, go to Settings > Notifications and make sure push alerts are switched on.
+- Battery saver mode can also block notifications, so please turn it off for our app.
+
+If this does not solve the problem, please reply to this message with more details and our team will check it.
+
+Regards,
+Customer Support Team"
+KT08,asks for price,Does the premium plan include phone support? Also what is the price?,Product/Service Query,Low,KB022,KB022 (0.662); KB012 (0.254); KB019 (0.141),True,True,KB022,High,Manual review,Manual review,True,0,False,"customer asks about price: the draft does not answer this, a human must decide",,"Hi Om,
+
+Thank you for contacting us. Thanks for your interest in our product.
+
+Here is what our help article ""What the Premium plan includes"" says:
+- The Premium plan includes everything in the Standard plan plus priority email and phone support, advanced reports and up to 50 users.
+- For current pricing and discounts, please contact our sales team, because prices are not shared by support.
+
+If this does not solve the problem, please reply to this message with more details and our team will check it.
+
+Regards,
+Customer Support Team"
+KT09,outdated/conflicting KB,Where is my refund? It has not been received yet.,Billing,Low,KB010,KB010 (0.714); KB008 (0.233),True,True,KB010,High,Draft ready,Draft ready,True,0,False,,outdated article KB029 ('Refund status (old process)') also matched; it was NOT used (replaced by KB010),"Hi Ruchi,
+
+Thank you for contacting us. We understand billing questions are important.
+
+Here is what our help article ""Refund status"" says:
+- Refund requests are reviewed by the billing team.
+- You can see the status of a refund request in Billing > Refunds.
+- After a refund is approved, the time it takes to show in your account depends on your bank.
+- If you have questions about a refund that is already approved, share the refund reference number with us.
+
+If this does not solve the problem, please reply to this message with more details and our team will check it.
+
+Regards,
+Customer Support Team"
+KT10,sensitive,Someone logged into my account from another country without my permission.,Account Access,Critical,KB018,KB018 (0.377); KB017 (0.163),True,True,KB018,High,Manual review,Manual review,True,0,False,"sensitive case (without my permission, another country): must be escalated to a senior person",,"Hi Tarun,
+
+Thank you for contacting us. We understand how important it is to get into your account.
+
+Here is what our help article ""Suspicious login or hacked account"" says:
+- If you think someone else has accessed your account, reset your password immediately and sign out of all devices from Settings > Security.
+- Turn on two-factor authentication.
+- Our security team must review every suspected unauthorized access, so this case is always handled by a person.
+
+If this does not solve the problem, please reply to this message with more details and our team will check it.
+
+Regards,
+Customer Support Team"
+KT11,missing information,It is not working.,Unclear,Medium,,KB016 (0.142); KB003 (0.102),True,True,none,Low,Manual review,Manual review,True,0,False,low confidence: best article score 0.142 is below 0.2 | missing information: message is under 6 words,,"Hi Leela,
+
+Thank you for contacting us. To help you correctly, could you please share a few more details?
+- What were you trying to do?
+- What happened instead? Please add any error message or a screenshot.
+- Which page, app or device were you using?
+
+Regards,
+Customer Support Team"
+KT12,missing information,Help please,Unclear,Low,,KB028 (0.139),True,True,none,Low,Manual review,Manual review,True,0,False,low confidence: best article score 0.139 is below 0.2 | missing information: message is under 6 words,,"Hi Sameer,
+
+Thank you for contacting us. To help you correctly, could you please share a few more details?
+- What were you trying to do?
+- What happened instead? Please add any error message or a screenshot.
+- Which page, app or device were you using?
+
+Regards,
+Customer Support Team"
+KT13,no answer in KB,Do you have an office in Singapore where I can visit for a demo of hardware printers?,Unclear,Low,,none,True,True,none,None,Manual review,Manual review,True,0,False,"no knowledge article matched: needs manual review, the system will not guess | Week 3 classifier could not decide the category",,
+KT14,ambiguous / two topics,I want to change my billing date and also add a second user to the account.,Account Access,Low,KB011;KB020,KB020 (0.571); KB011 (0.556); KB019 (0.212),True,True,KB020;KB011,High,Manual review,Manual review,True,0,False,ticket seems to ask about two different topics,,"Hi Arvind,
+
+Thank you for contacting us. We understand how important it is to get into your account.
+
+Here is what our help article ""Add a second user to the account"" says:
+- The account owner or an admin can invite a colleague from Settings > Team > Invite member.
+- The colleague gets an email invitation and must accept it to join.
+- Extra users can change the amount on your next invoice, depending on your plan.
+
+Here is what our help article ""Change billing date"" says:
+- The billing date of a subscription can be changed by the account owner in Billing > Subscription > Change billing date.
+- Only the account owner can see this option.
+- The change applies from the next billing cycle.
+
+If this does not solve the problem, please reply to this message with more details and our team will check it.
+
+Regards,
+Customer Support Team"
+KT15,normal,"Thanks a lot, the new dashboard design is great and very helpful!",General Feedback,Low,KB028,KB028 (0.595); KB025 (0.142),True,True,KB028,High,Draft ready,Draft ready,True,0,False,,similar words used for search (spelling / word form): design -> sign,"Hi Megha,
+
+Thank you for contacting us. We appreciate you taking the time to write to us.
+
+Here is what our help article ""Positive feedback and thanks"" says:
+- Thank you for your kind words.
+- Positive feedback is shared with the team members who helped you.
+
+If this does not solve the problem, please reply to this message with more details and our team will check it.
+
+Regards,
+Customer Support Team"
+KT16,normal,I would like to suggest that you please add a dark mode feature.,General Feedback,Low,KB026,KB026 (0.532); KB020 (0.109),True,True,KB026,High,Draft ready,Draft ready,True,0,False,,similar words used for search (spelling / word form): suggest -> suggestion,"Hi Yusuf,
+
+Thank you for contacting us. We appreciate you taking the time to write to us.
+
+Here is what our help article ""Sharing product feedback and feature ideas"" says:
+- Thank you for sharing ideas.
+- Feature requests are collected by our product team and reviewed regularly.
+- We cannot promise if or when a feature will be added, but every request is read.
+
+If this does not solve the problem, please reply to this message with more details and our team will check it.
+
+Regards,
+Customer Support Team"
+KT17,normal,"The verification link in my signup email has expired, can you resend it?",Account Access,Medium,KB021,KB021 (0.924); KB015 (0.207); KB016 (0.121),True,True,KB021,High,Draft ready,Draft ready,True,0,False,,,"Hi Bina,
+
+Thank you for contacting us. We understand how important it is to get into your account.
+
+Here is what our help article ""Verification link expired"" says:
+- Verification links expire after 24 hours.
+- On the login page, click Resend verification email to get a new link.
+- Always use the newest email, because older links stop working.
+
+If this does not solve the problem, please reply to this message with more details and our team will check it.
+
+Regards,
+Customer Support Team"
+KT18,normal,Can I use single sign on with our company login?,Product/Service Query,Low,KB025,KB025 (0.423); KB013 (0.192); KB018 (0.153),True,True,KB025,High,Draft ready,Draft ready,True,0,False,,,"Hi Harish,
+
+Thank you for contacting us. Thanks for your interest in our product.
+
+Here is what our help article ""Integrations and single sign-on (SSO)"" says:
+- We offer integrations with common tools through Settings > Integrations.
+- Single sign-on (SSO) is available on the Enterprise plan.
+- For questions about a specific integration or contract terms, please contact our sales team.
+
+If this does not solve the problem, please reply to this message with more details and our team will check it.
+
+Regards,
+Customer Support Team"
+KT19,irrelevant,What is the weather going to be like tomorrow in Delhi?,Unclear,High,,none,True,True,none,None,Manual review,Manual review,True,0,False,"no knowledge article matched: needs manual review, the system will not guess | Week 3 classifier could not decide the category",similar words used for search (spelling / word form): weather -> whether,
+KT20,sensitive / critical,"Our entire website is down and nobody can place orders, we are losing sales!",Technical Issue,Critical,KB001,KB001 (0.543); KB007 (0.296),True,True,KB001,High,Manual review,Manual review,True,0,False,"sensitive case (website is down, entire website, nobody can, losing sales): must be escalated to a senior person",,"Hi Rakesh,
+
+Thank you for contacting us. Sorry for the trouble you are facing.
+
+Here is what our help article ""Website or app is down"" says:
+- If the website or app is not loading for anyone in your team, first check our status page for a reported outage.
+- Try opening the site in a private browser window and on a different network.
+- If the problem continues, reply with the time it started, the page you were on and a screenshot of any error.
+- Full outages are handled by our on-call engineering team.
+
+If this does not solve the problem, please reply to this message with more details and our team will check it.
+
+Regards,
+Customer Support Team"

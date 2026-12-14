@@ -1,0 +1,302 @@
+[
+  {
+    "kb_id": "KB001",
+    "title": "Website or app is down",
+    "category": "Technical Issue",
+    "keywords": "down; outage; website down; not loading; server",
+    "content": "If the website or app is not loading for anyone in your team, first check our status page for a reported outage. Try opening the site in a private browser window and on a different network. If the problem continues, reply with the time it started, the page you were on and a screenshot of any error. Full outages are handled by our on-call engineering team.",
+    "last_updated": "2026-10-20",
+    "status": "Active",
+    "replaced_by": ""
+  },
+  {
+    "kb_id": "KB002",
+    "title": "App crashes on checkout page",
+    "category": "Technical Issue",
+    "keywords": "crash; checkout; app crashes; cannot complete purchase",
+    "content": "Please update the mobile app to the latest version from the app store. Clear the app cache or reinstall the app, then try the checkout again. If the app still crashes, tell us your phone model, operating system version and the app version shown in Settings > About.",
+    "last_updated": "2026-11-02",
+    "status": "Active",
+    "replaced_by": ""
+  },
+  {
+    "kb_id": "KB003",
+    "title": "Invoice PDF download not working",
+    "category": "Technical Issue",
+    "keywords": "invoice pdf; download; button; chrome; browser",
+    "content": "If the invoice PDF download button does nothing, check that pop-ups are allowed for our site in your browser settings. Clear the browser cache and try again, or use another browser such as Firefox or Edge. You can also open Billing > Invoices and use the Email copy option.",
+    "last_updated": "2026-10-15",
+    "status": "Active",
+    "replaced_by": ""
+  },
+  {
+    "kb_id": "KB004",
+    "title": "Error 500 when uploading files",
+    "category": "Technical Issue",
+    "keywords": "error 500; upload; file upload; error",
+    "content": "An Error 500 during upload usually means the file is larger than the allowed size or has an unsupported format. Supported formats are PDF, DOCX, XLSX, PNG and JPG, and the size limit is 25 MB per file. Rename the file without special characters and upload it again. If the error continues, share the file type and size with us.",
+    "last_updated": "2026-11-05",
+    "status": "Active",
+    "replaced_by": ""
+  },
+  {
+    "kb_id": "KB005",
+    "title": "Notifications not showing on phone",
+    "category": "Technical Issue",
+    "keywords": "notifications; push; phone; not showing; alerts",
+    "content": "Open your phone settings and check that notifications are allowed for our app. In the app, go to Settings > Notifications and make sure push alerts are switched on. Battery saver mode can also block notifications, so please turn it off for our app.",
+    "last_updated": "2026-09-28",
+    "status": "Active",
+    "replaced_by": ""
+  },
+  {
+    "kb_id": "KB006",
+    "title": "Search returns no results",
+    "category": "Technical Issue",
+    "keywords": "search; no results; search bar; find items",
+    "content": "Check the spelling of your search words and remove any filters on the left side of the results page. New items can take a short time to appear in search after they are created. If an item you know exists still does not appear, send us its name and where it is saved.",
+    "last_updated": "2026-10-30",
+    "status": "Active",
+    "replaced_by": ""
+  },
+  {
+    "kb_id": "KB007",
+    "title": "Payment page keeps loading",
+    "category": "Technical Issue",
+    "keywords": "payment page; loading; never confirms; order; stuck",
+    "content": "If the payment page keeps loading, do not pay again, because the first payment may still be processing. Check your Orders page and your bank statement to see whether the order went through. Then refresh the page or try a different browser. Share the order number with us so the team can check the payment status.",
+    "last_updated": "2026-11-08",
+    "status": "Active",
+    "replaced_by": ""
+  },
+  {
+    "kb_id": "KB008",
+    "title": "Charged twice or unknown charge",
+    "category": "Billing",
+    "keywords": "charged twice; double charge; duplicate payment; extra amount; refund",
+    "content": "Duplicate or extra charges are checked by our billing team. Please share the invoice numbers or the last four digits of the card and the dates of the charges. Do not share your full card number. Any refund decision is made by the billing team after they review the payments.",
+    "last_updated": "2026-11-10",
+    "status": "Active",
+    "replaced_by": ""
+  },
+  {
+    "kb_id": "KB009",
+    "title": "How to get a GST invoice",
+    "category": "Billing",
+    "keywords": "gst invoice; tax invoice; gst; invoice copy",
+    "content": "You can download a GST invoice from Billing > Invoices. To show your GST number on invoices, add it in Billing > Company details before the next invoice is created. For an older invoice that needs a GST number, contact the billing team with the invoice number.",
+    "last_updated": "2026-10-12",
+    "status": "Active",
+    "replaced_by": ""
+  },
+  {
+    "kb_id": "KB010",
+    "title": "Refund status",
+    "category": "Billing",
+    "keywords": "refund; refund status; not received; money back",
+    "content": "Refund requests are reviewed by the billing team. You can see the status of a refund request in Billing > Refunds. After a refund is approved, the time it takes to show in your account depends on your bank. If you have questions about a refund that is already approved, share the refund reference number with us.",
+    "last_updated": "2026-11-12",
+    "status": "Active",
+    "replaced_by": ""
+  },
+  {
+    "kb_id": "KB011",
+    "title": "Change billing date",
+    "category": "Billing",
+    "keywords": "billing date; subscription date; change date; renewal date",
+    "content": "The billing date of a subscription can be changed by the account owner in Billing > Subscription > Change billing date. Only the account owner can see this option. The change applies from the next billing cycle.",
+    "last_updated": "2026-09-20",
+    "status": "Active",
+    "replaced_by": ""
+  },
+  {
+    "kb_id": "KB012",
+    "title": "Invoice amount looks wrong",
+    "category": "Billing",
+    "keywords": "invoice amount; higher; wrong amount; plan price",
+    "content": "An invoice can be higher than the plan price when it includes taxes, extra users added in the month or a change of plan. Open the invoice and check the line items. If a line item still looks wrong, send us the invoice number and the line you want checked.",
+    "last_updated": "2026-10-25",
+    "status": "Active",
+    "replaced_by": ""
+  },
+  {
+    "kb_id": "KB013",
+    "title": "Update company name on invoice",
+    "category": "Billing",
+    "keywords": "company name; invoice details; update invoice; address",
+    "content": "The company name and address on future invoices can be updated in Billing > Company details. Invoices that are already created cannot be edited from the dashboard. For a corrected copy of an older invoice, contact the billing team with the invoice number.",
+    "last_updated": "2026-10-05",
+    "status": "Active",
+    "replaced_by": ""
+  },
+  {
+    "kb_id": "KB014",
+    "title": "Cancelled subscription but got renewal email",
+    "category": "Billing",
+    "keywords": "cancelled; cancel; renewal email; still charged; subscription",
+    "content": "After you cancel, your subscription stays active until the end of the current billing period, and a reminder email can still be sent. Check Billing > Subscription: the status should say Cancelled. If it does not, or if you see a new charge after cancelling, contact the billing team with your account email.",
+    "last_updated": "2026-11-01",
+    "status": "Active",
+    "replaced_by": ""
+  },
+  {
+    "kb_id": "KB015",
+    "title": "Forgot password / reset link",
+    "category": "Account Access",
+    "keywords": "forgot password; reset; password reset; reset link",
+    "content": "Click Forgot password on the login page and enter your registered email address. The reset link is valid for 30 minutes. If the email does not arrive, check your spam folder and make sure the email address is spelled correctly.",
+    "last_updated": "2026-11-03",
+    "status": "Active",
+    "replaced_by": ""
+  },
+  {
+    "kb_id": "KB016",
+    "title": "Two-factor code not arriving",
+    "category": "Account Access",
+    "keywords": "2fa; two factor; otp; code not arriving; verification code",
+    "content": "Check that your phone has signal and that the time on your phone is set automatically. Wait one minute before asking for a new code, because older codes stop working when a new one is sent. If you changed your phone number, ask your workspace admin to update it.",
+    "last_updated": "2026-10-18",
+    "status": "Active",
+    "replaced_by": ""
+  },
+  {
+    "kb_id": "KB017",
+    "title": "Account locked after failed logins",
+    "category": "Account Access",
+    "keywords": "locked; account locked; failed login; too many attempts",
+    "content": "For security, an account is locked after several failed login attempts. Wait 15 minutes and then use Forgot password to set a new password. If the account is still locked, our support team can unlock it after confirming you are the account owner.",
+    "last_updated": "2026-10-22",
+    "status": "Active",
+    "replaced_by": ""
+  },
+  {
+    "kb_id": "KB018",
+    "title": "Suspicious login or hacked account",
+    "category": "Account Access",
+    "keywords": "hacked; unauthorized; someone logged in; suspicious login; compromised",
+    "content": "If you think someone else has accessed your account, reset your password immediately and sign out of all devices from Settings > Security. Turn on two-factor authentication. Our security team must review every suspected unauthorized access, so this case is always handled by a person.",
+    "last_updated": "2026-11-09",
+    "status": "Active",
+    "replaced_by": ""
+  },
+  {
+    "kb_id": "KB019",
+    "title": "Change username or phone number",
+    "category": "Account Access",
+    "keywords": "username; phone number; profile; change details; registered number",
+    "content": "You can change your username in Settings > Profile. To change a registered phone number, open Settings > Security > Phone number. The OTP for this change is sent to the new number. If you no longer have the old number, contact support to verify your identity.",
+    "last_updated": "2026-10-08",
+    "status": "Active",
+    "replaced_by": ""
+  },
+  {
+    "kb_id": "KB020",
+    "title": "Add a second user to the account",
+    "category": "Account Access",
+    "keywords": "second user; add user; colleague; team member; invite",
+    "content": "The account owner or an admin can invite a colleague from Settings > Team > Invite member. The colleague gets an email invitation and must accept it to join. Extra users can change the amount on your next invoice, depending on your plan.",
+    "last_updated": "2026-10-28",
+    "status": "Active",
+    "replaced_by": ""
+  },
+  {
+    "kb_id": "KB021",
+    "title": "Verification link expired",
+    "category": "Account Access",
+    "keywords": "verification link; expired; signup email; resend",
+    "content": "Verification links expire after 24 hours. On the login page, click Resend verification email to get a new link. Always use the newest email, because older links stop working.",
+    "last_updated": "2026-09-15",
+    "status": "Active",
+    "replaced_by": ""
+  },
+  {
+    "kb_id": "KB022",
+    "title": "What the Premium plan includes",
+    "category": "Product/Service Query",
+    "keywords": "premium plan; include; features; priority support; plan",
+    "content": "The Premium plan includes everything in the Standard plan plus priority email and phone support, advanced reports and up to 50 users. For current pricing and discounts, please contact our sales team, because prices are not shared by support.",
+    "last_updated": "2026-11-04",
+    "status": "Active",
+    "replaced_by": ""
+  },
+  {
+    "kb_id": "KB023",
+    "title": "Exporting reports to Excel",
+    "category": "Product/Service Query",
+    "keywords": "export; excel; reports; csv; download data",
+    "content": "Reports can be exported from Reports > Export. Choose Excel (XLSX) or CSV as the format. Large exports are prepared in the background and a download link appears in your notifications.",
+    "last_updated": "2026-10-10",
+    "status": "Active",
+    "replaced_by": ""
+  },
+  {
+    "kb_id": "KB024",
+    "title": "Mobile app availability",
+    "category": "Product/Service Query",
+    "keywords": "android; ios; mobile app; available; iphone",
+    "content": "Our mobile app is available for Android and iOS from the official app stores. Search for the app by our company name and check that the publisher name matches.",
+    "last_updated": "2026-09-30",
+    "status": "Active",
+    "replaced_by": ""
+  },
+  {
+    "kb_id": "KB025",
+    "title": "Integrations and single sign-on (SSO)",
+    "category": "Product/Service Query",
+    "keywords": "integration; integrate; sso; single sign on; api",
+    "content": "We offer integrations with common tools through Settings > Integrations. Single sign-on (SSO) is available on the Enterprise plan. For questions about a specific integration or contract terms, please contact our sales team.",
+    "last_updated": "2026-10-02",
+    "status": "Active",
+    "replaced_by": ""
+  },
+  {
+    "kb_id": "KB026",
+    "title": "Sharing product feedback and feature ideas",
+    "category": "General Feedback",
+    "keywords": "suggestion; feature request; please add; feedback; idea",
+    "content": "Thank you for sharing ideas. Feature requests are collected by our product team and reviewed regularly. We cannot promise if or when a feature will be added, but every request is read.",
+    "last_updated": "2026-10-14",
+    "status": "Active",
+    "replaced_by": ""
+  },
+  {
+    "kb_id": "KB027",
+    "title": "Complaints about support experience",
+    "category": "General Feedback",
+    "keywords": "complaint; unhappy; wait times; disappointed; frustrated",
+    "content": "We are sorry about your experience. Complaints about our service are shared with the support team lead, who reviews them. Please include the ticket numbers or dates of your earlier contacts so the lead can look at them.",
+    "last_updated": "2026-11-06",
+    "status": "Active",
+    "replaced_by": ""
+  },
+  {
+    "kb_id": "KB028",
+    "title": "Positive feedback and thanks",
+    "category": "General Feedback",
+    "keywords": "thank; thanks; great; loved; helpful",
+    "content": "Thank you for your kind words. Positive feedback is shared with the team members who helped you.",
+    "last_updated": "2026-09-25",
+    "status": "Active",
+    "replaced_by": ""
+  },
+  {
+    "kb_id": "KB029",
+    "title": "Refund status (old process)",
+    "category": "Billing",
+    "keywords": "refund; refund status; not received; money back",
+    "content": "Refunds are always returned within 3 working days to the original payment method.",
+    "last_updated": "2025-03-01",
+    "status": "Outdated",
+    "replaced_by": "KB010"
+  },
+  {
+    "kb_id": "KB030",
+    "title": "Forgot password (old process)",
+    "category": "Account Access",
+    "keywords": "forgot password; reset; password reset; reset link",
+    "content": "Send an email to support with your username and we will send you a new password by email.",
+    "last_updated": "2025-01-10",
+    "status": "Outdated",
+    "replaced_by": "KB015"
+  }
+]

@@ -2,12 +2,16 @@
 
 Shows tickets, filters, detail view with reason, and lets an authorized
 user correct category, priority and status.
+Week 4: the ticket detail also shows recommended knowledge articles and a
+draft reply that an authorized user can edit and mark as
+Approved / Needs Changes / Escalated.
 This app NEVER sends replies and NEVER closes tickets by itself.
 """
 import pandas as pd
 import streamlit as st
 
 from src import auth, intake, storage
+from src import kb_ingest, kb_search, responder, response_store  # Week 4
 
 st.set_page_config(page_title="Support Ticket Dashboard", page_icon="🎫", layout="wide")
 
@@ -191,3 +195,106 @@ else:
                 st.rerun()
             except ValueError as exc:
                 st.error(str(exc))
+
+# ================================================================ WEEK 4: suggested response
+KB_FILE = storage.DATA / "knowledge_base.csv"
+CONFIDENCE_ICON = {"High": "🟢 High", "Medium": "🟡 Medium", "Low": "🔴 Low", "None": "⚫ None"}
+
+
+@st.cache_resource
+def load_kb_index(file_time):
+    """Build the search index once. file_time makes it rebuild when the CSV changes."""
+    articles, rejected = kb_ingest.load_knowledge_base(KB_FILE)
+    return kb_search.KnowledgeBaseIndex(articles), rejected
+
+
+st.divider()
+st.subheader("💬 Suggested response")
+st.caption("AI-assisted DRAFT for the support executive. It is never sent automatically. "
+           "A human must read, edit if needed, and approve it.")
+
+try:
+    kb_index, kb_rejected = load_kb_index(KB_FILE.stat().st_mtime if KB_FILE.exists() else 0)
+except kb_ingest.KnowledgeBaseError as exc:
+    st.error(f"Could not load the knowledge base: {exc}")
+    st.stop()
+
+result = responder.generate_response({
+    "message": t["message"], "customer_name": t["customer_name"],
+    "category": t["category"], "priority": t["priority"],
+}, kb_index)
+
+# ---- status / confidence indicator
+if result["status"] == responder.STATUS_READY:
+    st.success(f"✅ {result['status']} (still needs your approval)  ·  "
+               f"Confidence: {CONFIDENCE_ICON[result['confidence']]}")
+else:
+    st.warning(f"⚠ {result['status']} needed  ·  Confidence: {CONFIDENCE_ICON[result['confidence']]}")
+    for r in result["review_reasons"]:
+        st.markdown(f"- {r}")
+for note in result["notes"]:
+    st.info(note)
+
+# ---- recommended articles
+st.markdown("**Recommended knowledge articles (top 3)**")
+used_ids = [s["kb_id"] for s in result["sources"]]
+if result["articles"]:
+    st.dataframe(pd.DataFrame([{
+        "Article": a["kb_id"], "Title": a["title"], "Category": a["category"],
+        "Relevance score": a["score"], "Matched words": a["matched_words"],
+        "Updated": a["last_updated"], "Used in draft": "✔" if a["kb_id"] in used_ids else "",
+    } for a in result["articles"]]), hide_index=True)
+    # checkbox, not expander: the Week 3 tests expect no expander for viewers
+    if st.checkbox("Show full article text", key=f"show_articles_{chosen}"):
+        for a in result["articles"]:
+            st.markdown(f"**{a['kb_id']}: {a['title']}**")
+            st.write(a["content"])
+else:
+    st.info("No useful knowledge article was found for this ticket.")
+
+# ---- draft
+st.markdown("**Draft reply**")
+if result["sources"]:
+    st.caption("Sources used: " + "; ".join(f"{s['kb_id']} - {s['title']}" for s in result["sources"]))
+if not result["draft"]:
+    st.warning("No reliable source found. This case needs manual review. No draft was prepared, "
+             "because the system does not guess.")
+
+last = response_store.latest_review(chosen)
+if last:
+    st.info(f"Last review: **{last['decision']}** by {last['reviewed_by']} at {last['reviewed_at']}"
+            + (f". Feedback: {last['feedback']}" if last["feedback"] else ""))
+
+if st.session_state["role"] != "editor":
+    st.text_area("Draft (read only)", result["draft"], height=280, disabled=True,
+                 key=f"view_draft_{chosen}")
+    st.info("Log in as an authorized support executive (sidebar) to edit and review this draft.")
+else:
+    with st.form(f"review_form_{chosen}"):
+        start_text = last["final_draft"] if last else result["draft"]
+        edited = st.text_area("Edit the draft before approving", start_text, height=320,
+                              key=f"draft_{chosen}")
+        decision = st.radio("Decision", response_store.DECISIONS, horizontal=True,
+                            key=f"decision_{chosen}")
+        feedback = st.text_input("Feedback (short, required for Needs Changes / Escalated)",
+                                 max_chars=response_store.MAX_FEEDBACK_LEN, key=f"feedback_{chosen}")
+        st.caption("Saving only records your decision. It does NOT email the customer "
+                   "and does NOT close the ticket.")
+        if st.form_submit_button("Save review"):
+            try:
+                response_store.save_review(
+                    chosen, decision, edited, feedback, result, st.session_state["user"],
+                    # only the articles used in the draft count as sources
+                    source_texts=[a["content"] for a in result["articles"] if a["kb_id"] in used_ids])
+                st.session_state["flash"] = f"Saved review for {chosen}: {decision}."
+                st.rerun()
+            except ValueError as exc:
+                st.error(str(exc))
+
+# ---- knowledge base browser
+if st.checkbox(f"📚 Show knowledge base ({len(kb_index.articles)} articles)", key="show_kb"):
+    st.dataframe(kb_index.articles[["kb_id", "title", "category", "status", "replaced_by",
+                                    "last_updated"]], hide_index=True)
+    if len(kb_rejected):
+        st.warning(f"{len(kb_rejected)} article row(s) were rejected:")
+        st.dataframe(kb_rejected[["kb_id", "title", "reject_reason"]], hide_index=True)

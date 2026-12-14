@@ -54,11 +54,7 @@ ticket_system/
 │   └── run_kb_tests.py         48 automatic tests (Week 4)
 ├── docs/
 │   ├── category_and_priority_guide.md   Categories, priority rules, review rules
-│   ├── DEMO_SCRIPT.md          What to say and click in the demo
-│   ├── GITHUB_STEPS.md         How to publish the project
-│   ├── SCREENSHOTS.md          Screenshot checklist
 │   ├── kb_retrieval_logic.md   Week 4: how search and draft replies work
-│   ├── WEEK4_DEMO_SCRIPT.md    Week 4: demo steps + screenshot list
 │   └── Week4_Testing_Report.docx  Week 4 testing report
 └── screenshots/                Put your screenshots here
 ```

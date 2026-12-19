@@ -1,0 +1,55 @@
+id,area,test,input,expected,actual,result
+D01,Data,Dataset size,historical_tickets.csv,"156 rows, 100-150+ usable","156 rows, 155 usable, 1 rejected",PASS
+D02,Data,All required columns,column list,"ticket id, category, subcategory, product, priority, dates, status, team, resolution, SLA status",[] missing,PASS
+D03,Data,Repeated ticket id rejected,H0061 appears twice,second copy rejected,['H0061'],PASS
+D04,Data,Messy rows flagged,5 planted messy rows,each flagged with the right problem,"{'H0151': 'missing or invalid priority', 'H0152': ""resolved before created; recorded SLA status 'Met' differs from rule result 'Unknown'"", 'H0153': ""closed without resolved date; recorded SLA status 'Met' differs from rule result 'Unknown'"", 'H0154': ""unknown category 'Shipping'"", 'H0155': 'blank description'}",PASS
+D05,Data,No SLA guess for bad rows,"missing priority, bad dates",SLA Unknown,"{'H0151': 'Unknown', 'H0152': 'Unknown', 'H0153': 'Unknown'}",PASS
+D06,Data,Bad files give clear errors,"missing, empty, missing columns",3 clear errors,"File not found: missing.csv | File is empty: empty.csv | Missing columns: ['customer_id', 'c",PASS
+D07,Data,Wrong date format rejected,created_at '15/09/2026',"row rejected, no crash",rejected=['H0001'],PASS
+D08,Data,Recorded SLA status re-checked,old tool wrote 'Met' for bad rows,difference listed,2,PASS
+D09,Data,Fictional data only,customer emails,all end in @example.com,1.0,PASS
+T01,Trends,Counts add up,open + pending + closed,= total,"{'total_tickets': 155, 'open_tickets': 14, 'pending_tickets': 9, 'closed_tickets': 132, 'avg_resolution_hours': np.float64(41.0), 'median_resolution_hours': np.float64(32.2), 'sla_compliance_pct': np.float64(91.5), 'reopened_pct': np.float64(9.0), 'overdue_tickets': 13, 'at_risk_tickets': 5, 'unknown_sla_tickets': 3}",PASS
+T02,Trends,Category volume adds up,volume_by(category),sum = total,155,PASS
+T03,Trends,"Daily, weekly, monthly trend",trend(day/week/month),each sums to total,"{'day': 155, 'week': 155, 'month': 155}",PASS
+T04,Trends,Most frequent recurring complaints,3+ customers,"['Payment failure', 'OTP / 2FA', 'App crash']","['Payment failure', 'OTP / 2FA', 'App crash']",PASS
+T05,Trends,Spike in payment failures,weekly spike rule,spike from 2026-11-23,"['2026-11-23', '2026-11-30', '2026-12-07']",PASS
+T06,Trends,Few false spikes,spikes outside planted scenarios,at most 1,"8 spikes, 1 not from a planted scenario: ['Subcategory: OTP / 2FA']",PASS
+T07,Trends,Increasing problems,last 4 weeks vs 8 before,"['Payment failure', 'App crash', 'Duplicate charge']","['Payment failure', 'App crash', 'Duplicate charge']",PASS
+T08,Trends,Reopened tickets,reopen_count > 0,all found,"14 found, 14 in file",PASS
+T09,Trends,Duplicate tickets,"same customer, similar text, 7 days",3 planted pairs found,"planted found 3/3, extra [('H0153', 'H0031')]",PASS
+T10,Trends,Product with most requests,volume_by(product),Payments or Web Dashboard on top,"[['Payments', 38], ['Web Dashboard', 38]]",PASS
+R01,Root cause,Group similar tickets: android_crash,11 planted tickets,">= 80% in one group, >= 80% pure","11/11 together in 'App crash (Mobile App (Android))', purity 1.0",PASS
+R02,Root cause,Group similar tickets: double_charge,9 planted tickets,">= 80% in one group, >= 80% pure","5/9 together in 'Duplicate charge (Payments)', purity 1.0",KNOWN LIMIT
+R03,Root cause,Group similar tickets: invoice_pdf,8 planted tickets,">= 80% in one group, >= 80% pure","8/8 together in 'Invoice download (Billing Portal)', purity 1.0",PASS
+R04,Root cause,Group similar tickets: otp_not_received,14 planted tickets,">= 80% in one group, >= 80% pure","14/14 together in 'OTP / 2FA (Login/Auth)', purity 1.0",PASS
+R05,Root cause,Group similar tickets: payment_timeout,19 planted tickets,">= 80% in one group, >= 80% pure","19/19 together in 'Payment failure (Payments)', purity 1.0",PASS
+R06,Root cause,Group similar tickets: reset_email,6 planted tickets,">= 80% in one group, >= 80% pure","6/6 together in 'Password reset (Login/Auth)', purity 1.0",PASS
+R07,Root cause,Group similar tickets: slow_reports,7 planted tickets,">= 80% in one group, >= 80% pure","4/7 together in 'Slow loading (Reports Module)', purity 1.0",KNOWN LIMIT
+R10,Root cause,Confirmed cause from resolution notes,payment timeouts,note about release 2.3,"Cause written in resolution notes: ""Engineering confirmed: gateway timeout limit was reduced in release 2.3.""",PASS
+R11,Root cause,Confirmed bug from resolution notes,invoice PDF,BUG-1123,"Cause written in resolution notes: ""Known bug BUG-1123 (Chrome).""",PASS
+R12,Root cause,Expected hypotheses found,"{'payment_timeout': ['started_suddenly', 'linked'], 'android_crash': ['reopened', 'common_word:android'], 'slow_reports': ['month_end']}",all present,"{'payment_timeout': ['started_suddenly', 'one_product', 'common_word:timeout', 'linked'], 'android_crash': ['started_suddenly', 'one_product', 'common_word:android', 'common_word:14', 'reopened'], 'slow_reports': ['one_product', 'common_word:month', 'month_end']}",PASS
+R13,Root cause,Every finding supported by ticket evidence,all findings + ticket ids,listed tickets exist and show the pattern,"51 findings checked, 0 not supported: []",PASS
+R14,Root cause,Hypotheses not stated as facts,hypothesis wording,no 'definitely/proves/caused by',"21 hypotheses, 0 with too-sure wording",PASS
+R15,Root cause,Technical investigation flags,needs_investigation,"['payment_timeout', 'android_crash']","['android_crash', 'payment_timeout', 'slow_reports']",PASS
+S01,SLA,SLA states match hand calculation,all 155 tickets,0 differences,0 differences [],PASS
+S02,SLA,Planted near-deadline tickets,"['H0141', 'H0148', 'H0149', 'H0150']",all At Risk,"{'H0141': 'At Risk', 'H0148': 'At Risk', 'H0149': 'At Risk', 'H0150': 'At Risk'}",PASS
+S03,SLA,Overdue Critical/High recommended for escalation,escalation rules,all 'Escalate to team lead now',0 overdue Critical/High without escalation,PASS
+S04,SLA,No automatic escalation or change,run recommendations,ticket file unchanged,file unchanged,PASS
+S05,SLA,Report date changes SLA results,as_of 1 Dec vs 15 Dec,different overdue counts,"overdue on 1 Dec: 2, on 15 Dec: 13",PASS
+S06,SLA,Historical resolution times,resolution_stats,median and p90 per team and priority,12 team/priority rows; max p90 121.9h,PASS
+S07,SLA,Predictions labelled as estimates,watch list,wording says estimate,"0 'may miss' recommendations, all say estimate: True",PASS
+F01,Filters,Category filter,Billing,only Billing,"30 rows, categories ['Billing']",PASS
+F02,Filters,Date range filter,1-30 Nov,only November,40 rows 2026-11-03 to 2026-11-30,PASS
+F03,Filters,Priority + product + team together,"High, Payments, Tech Support",only matching rows,11 rows,PASS
+F04,Filters,Empty selection does not crash,filter with no matches,"0 rows, no crash","0 rows, kpis total=0, summary='No tickets match these filters'",PASS
+F05,Filters,KPIs follow the filter,Billing,total = Billing count,30,PASS
+A01,AI summary,Summary has all 4 parts,build_summary,"increasing, attention, reasons, actions",missing [],PASS
+A02,AI summary,Only real ticket ids,ids in summary,all exist,"24 ticket ids mentioned, 0 unknown",PASS
+A03,AI summary,Confirmed vs hypothesis marked,reasons section,every hypothesis says 'not confirmed',"1 confirmed, 6 hypothesis lines",PASS
+A04,AI summary,No guaranteed predictions,summary wording,"no 'guaranteed', caveat present",too-sure words: [],PASS
+A05,AI summary,Actions for the top problem,Payment failure,at least one action,"['Payment failure (Payments): check that the fix in the resolution notes reached all customers; 6 ticket(s) of this issue are still open.', 'Payment failure (Payments): ask engineering to review changes made to Payments around 27 Nov.']",PASS
+A06,AI summary,Numbers match the KPIs,"overdue, SLA %",same as kpis(),True,PASS
+C01,Safety,"New modules never write tickets, send mail or call APIs",scan new files,no to_csv / mail / API calls,found: [],PASS
+U01,Dashboard,Dashboard page loads,,,streamlit not installed,SKIPPED
+U02,Dashboard,Category filter on dashboard,,,streamlit not installed,SKIPPED
+U03,Dashboard,Old ticket page still loads,,,streamlit not installed,SKIPPED

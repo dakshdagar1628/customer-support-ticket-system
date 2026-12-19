@@ -1,0 +1,30 @@
+{
+  "_note": "Written by hand from the scenarios planted in src/make_history.py, BEFORE looking at the module output. Used by tests/run_analytics_tests.py.",
+  "row_count": 156,
+  "usable_tickets": 155,
+  "rejected_ids": ["H0061"],
+  "data_issue_ids": {
+    "H0151": "missing or invalid priority",
+    "H0152": "resolved before created",
+    "H0153": "closed without resolved date",
+    "H0154": "unknown category",
+    "H0155": "blank description"
+  },
+  "top3_recurring_subcategories": ["Payment failure", "OTP / 2FA", "App crash"],
+  "increasing_subcategories": ["Payment failure", "App crash", "Duplicate charge"],
+  "spike_subcategory": "Payment failure",
+  "spike_weeks_from": "2026-11-23",
+  "planted_duplicates": [["H0037", "H0036"], ["H0136", "H0134"], ["H0147", "H0142"]],
+  "confirmed_causes": {
+    "payment_timeout": "release 2.3",
+    "invoice_pdf": "BUG-1123"
+  },
+  "expected_hypotheses": {
+    "payment_timeout": ["started_suddenly", "linked"],
+    "android_crash": ["reopened", "common_word:android"],
+    "slow_reports": ["month_end"]
+  },
+  "needs_investigation": ["payment_timeout", "android_crash"],
+  "sla_rules_hours": {"Critical": 4, "High": 24, "Medium": 72, "Low": 120},
+  "at_risk_planted": ["H0141", "H0148", "H0149", "H0150"]
+}

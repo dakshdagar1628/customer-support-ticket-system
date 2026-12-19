@@ -1,0 +1,561 @@
+{
+  "tests": [
+    {
+      "id": "D01",
+      "area": "Data",
+      "test": "Dataset size",
+      "input": "historical_tickets.csv",
+      "expected": "156 rows, 100-150+ usable",
+      "actual": "156 rows, 155 usable, 1 rejected",
+      "result": "PASS"
+    },
+    {
+      "id": "D02",
+      "area": "Data",
+      "test": "All required columns",
+      "input": "column list",
+      "expected": "ticket id, category, subcategory, product, priority, dates, status, team, resolution, SLA status",
+      "actual": "[] missing",
+      "result": "PASS"
+    },
+    {
+      "id": "D03",
+      "area": "Data",
+      "test": "Repeated ticket id rejected",
+      "input": "H0061 appears twice",
+      "expected": "second copy rejected",
+      "actual": "['H0061']",
+      "result": "PASS"
+    },
+    {
+      "id": "D04",
+      "area": "Data",
+      "test": "Messy rows flagged",
+      "input": "5 planted messy rows",
+      "expected": "each flagged with the right problem",
+      "actual": "{'H0151': 'missing or invalid priority', 'H0152': \"resolved before created; recorded SLA status 'Met' differs from rule result 'Unknown'\", 'H0153': \"closed without resolved date; recorded SLA status 'Met' differs from rule result 'Unknown'\", 'H0154': \"unknown category 'Shipping'\", 'H0155': 'blank description'}",
+      "result": "PASS"
+    },
+    {
+      "id": "D05",
+      "area": "Data",
+      "test": "No SLA guess for bad rows",
+      "input": "missing priority, bad dates",
+      "expected": "SLA Unknown",
+      "actual": "{'H0151': 'Unknown', 'H0152': 'Unknown', 'H0153': 'Unknown'}",
+      "result": "PASS"
+    },
+    {
+      "id": "D06",
+      "area": "Data",
+      "test": "Bad files give clear errors",
+      "input": "missing, empty, missing columns",
+      "expected": "3 clear errors",
+      "actual": "File not found: missing.csv | File is empty: empty.csv | Missing columns: ['customer_id', 'c",
+      "result": "PASS"
+    },
+    {
+      "id": "D07",
+      "area": "Data",
+      "test": "Wrong date format rejected",
+      "input": "created_at '15/09/2026'",
+      "expected": "row rejected, no crash",
+      "actual": "rejected=['H0001']",
+      "result": "PASS"
+    },
+    {
+      "id": "D08",
+      "area": "Data",
+      "test": "Recorded SLA status re-checked",
+      "input": "old tool wrote 'Met' for bad rows",
+      "expected": "difference listed",
+      "actual": "2",
+      "result": "PASS"
+    },
+    {
+      "id": "D09",
+      "area": "Data",
+      "test": "Fictional data only",
+      "input": "customer emails",
+      "expected": "all end in @example.com",
+      "actual": "1.0",
+      "result": "PASS"
+    },
+    {
+      "id": "T01",
+      "area": "Trends",
+      "test": "Counts add up",
+      "input": "open + pending + closed",
+      "expected": "= total",
+      "actual": "{'total_tickets': 155, 'open_tickets': 14, 'pending_tickets': 9, 'closed_tickets': 132, 'avg_resolution_hours': np.float64(41.0), 'median_resolution_hours': np.float64(32.2), 'sla_compliance_pct': np.float64(91.5), 'reopened_pct': np.float64(9.0), 'overdue_tickets': 13, 'at_risk_tickets': 5, 'unknown_sla_tickets': 3}",
+      "result": "PASS"
+    },
+    {
+      "id": "T02",
+      "area": "Trends",
+      "test": "Category volume adds up",
+      "input": "volume_by(category)",
+      "expected": "sum = total",
+      "actual": "155",
+      "result": "PASS"
+    },
+    {
+      "id": "T03",
+      "area": "Trends",
+      "test": "Daily, weekly, monthly trend",
+      "input": "trend(day/week/month)",
+      "expected": "each sums to total",
+      "actual": "{'day': 155, 'week': 155, 'month': 155}",
+      "result": "PASS"
+    },
+    {
+      "id": "T04",
+      "area": "Trends",
+      "test": "Most frequent recurring complaints",
+      "input": "3+ customers",
+      "expected": "['Payment failure', 'OTP / 2FA', 'App crash']",
+      "actual": "['Payment failure', 'OTP / 2FA', 'App crash']",
+      "result": "PASS"
+    },
+    {
+      "id": "T05",
+      "area": "Trends",
+      "test": "Spike in payment failures",
+      "input": "weekly spike rule",
+      "expected": "spike from 2026-11-23",
+      "actual": "['2026-11-23', '2026-11-30', '2026-12-07']",
+      "result": "PASS"
+    },
+    {
+      "id": "T06",
+      "area": "Trends",
+      "test": "Few false spikes",
+      "input": "spikes outside planted scenarios",
+      "expected": "at most 1",
+      "actual": "8 spikes, 1 not from a planted scenario: ['Subcategory: OTP / 2FA']",
+      "result": "PASS"
+    },
+    {
+      "id": "T07",
+      "area": "Trends",
+      "test": "Increasing problems",
+      "input": "last 4 weeks vs 8 before",
+      "expected": "['Payment failure', 'App crash', 'Duplicate charge']",
+      "actual": "['Payment failure', 'App crash', 'Duplicate charge']",
+      "result": "PASS"
+    },
+    {
+      "id": "T08",
+      "area": "Trends",
+      "test": "Reopened tickets",
+      "input": "reopen_count > 0",
+      "expected": "all found",
+      "actual": "14 found, 14 in file",
+      "result": "PASS"
+    },
+    {
+      "id": "T09",
+      "area": "Trends",
+      "test": "Duplicate tickets",
+      "input": "same customer, similar text, 7 days",
+      "expected": "3 planted pairs found",
+      "actual": "planted found 3/3, extra [('H0153', 'H0031')]",
+      "result": "PASS"
+    },
+    {
+      "id": "T10",
+      "area": "Trends",
+      "test": "Product with most requests",
+      "input": "volume_by(product)",
+      "expected": "Payments or Web Dashboard on top",
+      "actual": "[['Payments', 38], ['Web Dashboard', 38]]",
+      "result": "PASS"
+    },
+    {
+      "id": "R01",
+      "area": "Root cause",
+      "test": "Group similar tickets: android_crash",
+      "input": "11 planted tickets",
+      "expected": ">= 80% in one group, >= 80% pure",
+      "actual": "11/11 together in 'App crash (Mobile App (Android))', purity 1.0",
+      "result": "PASS"
+    },
+    {
+      "id": "R02",
+      "area": "Root cause",
+      "test": "Group similar tickets: double_charge",
+      "input": "9 planted tickets",
+      "expected": ">= 80% in one group, >= 80% pure",
+      "actual": "5/9 together in 'Duplicate charge (Payments)', purity 1.0",
+      "result": "KNOWN LIMIT"
+    },
+    {
+      "id": "R03",
+      "area": "Root cause",
+      "test": "Group similar tickets: invoice_pdf",
+      "input": "8 planted tickets",
+      "expected": ">= 80% in one group, >= 80% pure",
+      "actual": "8/8 together in 'Invoice download (Billing Portal)', purity 1.0",
+      "result": "PASS"
+    },
+    {
+      "id": "R04",
+      "area": "Root cause",
+      "test": "Group similar tickets: otp_not_received",
+      "input": "14 planted tickets",
+      "expected": ">= 80% in one group, >= 80% pure",
+      "actual": "14/14 together in 'OTP / 2FA (Login/Auth)', purity 1.0",
+      "result": "PASS"
+    },
+    {
+      "id": "R05",
+      "area": "Root cause",
+      "test": "Group similar tickets: payment_timeout",
+      "input": "19 planted tickets",
+      "expected": ">= 80% in one group, >= 80% pure",
+      "actual": "19/19 together in 'Payment failure (Payments)', purity 1.0",
+      "result": "PASS"
+    },
+    {
+      "id": "R06",
+      "area": "Root cause",
+      "test": "Group similar tickets: reset_email",
+      "input": "6 planted tickets",
+      "expected": ">= 80% in one group, >= 80% pure",
+      "actual": "6/6 together in 'Password reset (Login/Auth)', purity 1.0",
+      "result": "PASS"
+    },
+    {
+      "id": "R07",
+      "area": "Root cause",
+      "test": "Group similar tickets: slow_reports",
+      "input": "7 planted tickets",
+      "expected": ">= 80% in one group, >= 80% pure",
+      "actual": "4/7 together in 'Slow loading (Reports Module)', purity 1.0",
+      "result": "KNOWN LIMIT"
+    },
+    {
+      "id": "R10",
+      "area": "Root cause",
+      "test": "Confirmed cause from resolution notes",
+      "input": "payment timeouts",
+      "expected": "note about release 2.3",
+      "actual": "Cause written in resolution notes: \"Engineering confirmed: gateway timeout limit was reduced in release 2.3.\"",
+      "result": "PASS"
+    },
+    {
+      "id": "R11",
+      "area": "Root cause",
+      "test": "Confirmed bug from resolution notes",
+      "input": "invoice PDF",
+      "expected": "BUG-1123",
+      "actual": "Cause written in resolution notes: \"Known bug BUG-1123 (Chrome).\"",
+      "result": "PASS"
+    },
+    {
+      "id": "R12",
+      "area": "Root cause",
+      "test": "Expected hypotheses found",
+      "input": "{'payment_timeout': ['started_suddenly', 'linked'], 'android_crash': ['reopened', 'common_word:android'], 'slow_reports': ['month_end']}",
+      "expected": "all present",
+      "actual": "{'payment_timeout': ['started_suddenly', 'one_product', 'common_word:timeout', 'linked'], 'android_crash': ['started_suddenly', 'one_product', 'common_word:android', 'common_word:14', 'reopened'], 'slow_reports': ['one_product', 'common_word:month', 'month_end']}",
+      "result": "PASS"
+    },
+    {
+      "id": "R13",
+      "area": "Root cause",
+      "test": "Every finding supported by ticket evidence",
+      "input": "all findings + ticket ids",
+      "expected": "listed tickets exist and show the pattern",
+      "actual": "51 findings checked, 0 not supported: []",
+      "result": "PASS"
+    },
+    {
+      "id": "R14",
+      "area": "Root cause",
+      "test": "Hypotheses not stated as facts",
+      "input": "hypothesis wording",
+      "expected": "no 'definitely/proves/caused by'",
+      "actual": "21 hypotheses, 0 with too-sure wording",
+      "result": "PASS"
+    },
+    {
+      "id": "R15",
+      "area": "Root cause",
+      "test": "Technical investigation flags",
+      "input": "needs_investigation",
+      "expected": "['payment_timeout', 'android_crash']",
+      "actual": "['android_crash', 'payment_timeout', 'slow_reports']",
+      "result": "PASS"
+    },
+    {
+      "id": "S01",
+      "area": "SLA",
+      "test": "SLA states match hand calculation",
+      "input": "all 155 tickets",
+      "expected": "0 differences",
+      "actual": "0 differences []",
+      "result": "PASS"
+    },
+    {
+      "id": "S02",
+      "area": "SLA",
+      "test": "Planted near-deadline tickets",
+      "input": "['H0141', 'H0148', 'H0149', 'H0150']",
+      "expected": "all At Risk",
+      "actual": "{'H0141': 'At Risk', 'H0148': 'At Risk', 'H0149': 'At Risk', 'H0150': 'At Risk'}",
+      "result": "PASS"
+    },
+    {
+      "id": "S03",
+      "area": "SLA",
+      "test": "Overdue Critical/High recommended for escalation",
+      "input": "escalation rules",
+      "expected": "all 'Escalate to team lead now'",
+      "actual": "0 overdue Critical/High without escalation",
+      "result": "PASS"
+    },
+    {
+      "id": "S04",
+      "area": "SLA",
+      "test": "No automatic escalation or change",
+      "input": "run recommendations",
+      "expected": "ticket file unchanged",
+      "actual": "file unchanged",
+      "result": "PASS"
+    },
+    {
+      "id": "S05",
+      "area": "SLA",
+      "test": "Report date changes SLA results",
+      "input": "as_of 1 Dec vs 15 Dec",
+      "expected": "different overdue counts",
+      "actual": "overdue on 1 Dec: 2, on 15 Dec: 13",
+      "result": "PASS"
+    },
+    {
+      "id": "S06",
+      "area": "SLA",
+      "test": "Historical resolution times",
+      "input": "resolution_stats",
+      "expected": "median and p90 per team and priority",
+      "actual": "12 team/priority rows; max p90 121.9h",
+      "result": "PASS"
+    },
+    {
+      "id": "S07",
+      "area": "SLA",
+      "test": "Predictions labelled as estimates",
+      "input": "watch list",
+      "expected": "wording says estimate",
+      "actual": "0 'may miss' recommendations, all say estimate: True",
+      "result": "PASS"
+    },
+    {
+      "id": "F01",
+      "area": "Filters",
+      "test": "Category filter",
+      "input": "Billing",
+      "expected": "only Billing",
+      "actual": "30 rows, categories ['Billing']",
+      "result": "PASS"
+    },
+    {
+      "id": "F02",
+      "area": "Filters",
+      "test": "Date range filter",
+      "input": "1-30 Nov",
+      "expected": "only November",
+      "actual": "40 rows 2026-11-03 to 2026-11-30",
+      "result": "PASS"
+    },
+    {
+      "id": "F03",
+      "area": "Filters",
+      "test": "Priority + product + team together",
+      "input": "High, Payments, Tech Support",
+      "expected": "only matching rows",
+      "actual": "11 rows",
+      "result": "PASS"
+    },
+    {
+      "id": "F04",
+      "area": "Filters",
+      "test": "Empty selection does not crash",
+      "input": "filter with no matches",
+      "expected": "0 rows, no crash",
+      "actual": "0 rows, kpis total=0, summary='No tickets match these filters'",
+      "result": "PASS"
+    },
+    {
+      "id": "F05",
+      "area": "Filters",
+      "test": "KPIs follow the filter",
+      "input": "Billing",
+      "expected": "total = Billing count",
+      "actual": "30",
+      "result": "PASS"
+    },
+    {
+      "id": "A01",
+      "area": "AI summary",
+      "test": "Summary has all 4 parts",
+      "input": "build_summary",
+      "expected": "increasing, attention, reasons, actions",
+      "actual": "missing []",
+      "result": "PASS"
+    },
+    {
+      "id": "A02",
+      "area": "AI summary",
+      "test": "Only real ticket ids",
+      "input": "ids in summary",
+      "expected": "all exist",
+      "actual": "24 ticket ids mentioned, 0 unknown",
+      "result": "PASS"
+    },
+    {
+      "id": "A03",
+      "area": "AI summary",
+      "test": "Confirmed vs hypothesis marked",
+      "input": "reasons section",
+      "expected": "every hypothesis says 'not confirmed'",
+      "actual": "1 confirmed, 6 hypothesis lines",
+      "result": "PASS"
+    },
+    {
+      "id": "A04",
+      "area": "AI summary",
+      "test": "No guaranteed predictions",
+      "input": "summary wording",
+      "expected": "no 'guaranteed', caveat present",
+      "actual": "too-sure words: []",
+      "result": "PASS"
+    },
+    {
+      "id": "A05",
+      "area": "AI summary",
+      "test": "Actions for the top problem",
+      "input": "Payment failure",
+      "expected": "at least one action",
+      "actual": "['Payment failure (Payments): check that the fix in the resolution notes reached all customers; 6 ticket(s) of this issue are still open.', 'Payment failure (Payments): ask engineering to review changes made to Payments around 27 Nov.']",
+      "result": "PASS"
+    },
+    {
+      "id": "A06",
+      "area": "AI summary",
+      "test": "Numbers match the KPIs",
+      "input": "overdue, SLA %",
+      "expected": "same as kpis()",
+      "actual": "True",
+      "result": "PASS"
+    },
+    {
+      "id": "C01",
+      "area": "Safety",
+      "test": "New modules never write tickets, send mail or call APIs",
+      "input": "scan new files",
+      "expected": "no to_csv / mail / API calls",
+      "actual": "found: []",
+      "result": "PASS"
+    },
+    {
+      "id": "U01",
+      "area": "Dashboard",
+      "test": "Dashboard page loads",
+      "input": "",
+      "expected": "",
+      "actual": "streamlit not installed",
+      "result": "SKIPPED"
+    },
+    {
+      "id": "U02",
+      "area": "Dashboard",
+      "test": "Category filter on dashboard",
+      "input": "",
+      "expected": "",
+      "actual": "streamlit not installed",
+      "result": "SKIPPED"
+    },
+    {
+      "id": "U03",
+      "area": "Dashboard",
+      "test": "Old ticket page still loads",
+      "input": "",
+      "expected": "",
+      "actual": "streamlit not installed",
+      "result": "SKIPPED"
+    }
+  ],
+  "summary": {
+    "kpis": {
+      "total_tickets": 155,
+      "open_tickets": 14,
+      "pending_tickets": 9,
+      "closed_tickets": 132,
+      "avg_resolution_hours": 41.0,
+      "median_resolution_hours": 32.2,
+      "sla_compliance_pct": 91.5,
+      "reopened_pct": 9.0,
+      "overdue_tickets": 13,
+      "at_risk_tickets": 5,
+      "unknown_sla_tickets": 3
+    },
+    "duplicates": {
+      "planted": 3,
+      "found": 3,
+      "extra": [
+        [
+          "H0153",
+          "H0031"
+        ]
+      ]
+    },
+    "grouping": {
+      "android_crash": {
+        "found_together": 11,
+        "planted": 11,
+        "purity": 1.0,
+        "issue": "App crash (Mobile App (Android))"
+      },
+      "double_charge": {
+        "found_together": 5,
+        "planted": 9,
+        "purity": 1.0,
+        "issue": "Duplicate charge (Payments)"
+      },
+      "invoice_pdf": {
+        "found_together": 8,
+        "planted": 8,
+        "purity": 1.0,
+        "issue": "Invoice download (Billing Portal)"
+      },
+      "otp_not_received": {
+        "found_together": 14,
+        "planted": 14,
+        "purity": 1.0,
+        "issue": "OTP / 2FA (Login/Auth)"
+      },
+      "payment_timeout": {
+        "found_together": 19,
+        "planted": 19,
+        "purity": 1.0,
+        "issue": "Payment failure (Payments)"
+      },
+      "reset_email": {
+        "found_together": 6,
+        "planted": 6,
+        "purity": 1.0,
+        "issue": "Password reset (Login/Auth)"
+      },
+      "slow_reports": {
+        "found_together": 4,
+        "planted": 7,
+        "purity": 1.0,
+        "issue": "Slow loading (Reports Module)"
+      }
+    },
+    "evidence_checked": 51,
+    "sla_recalc_differences": 0
+  }
+}

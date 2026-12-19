@@ -1,6 +1,6 @@
 # AI-Based Customer Support Ticket Classification and Priority Management System
 
-Week 3 + Week 4 internship project. A Python prototype that reads customer support tickets, suggests a **category** and a **priority** with a **reason**, and shows everything in a **Streamlit dashboard** where an authorized person can review and correct the results.
+Week 3 + Week 4 + Week 5 internship project. A Python prototype that reads customer support tickets, suggests a **category** and a **priority** with a **reason**, and shows everything in a **Streamlit dashboard** where an authorized person can review and correct the results.
 
 > **Important:** the system only *suggests*. It never sends replies and never closes tickets. A human must review urgent or unclear tickets. All data is fictional.
 
@@ -16,12 +16,15 @@ Week 3 + Week 4 internship project. A Python prototype that reads customer suppo
 6. **Shows** tickets in a dashboard with filters, a detail view, and manual correction.
 7. **Accepts new tickets** (single form or CSV upload) and processes them the same way.
 8. **Week 4:** recommends the top 3 **knowledge base articles** for a ticket and prepares a **draft reply** with source article ids, a confidence level and a manual-review flag. An authorized user edits the draft and marks it **Approved / Needs Changes / Escalated**.
+9. **Week 5:** a **Management Dashboard** page that analyzes 155 historical tickets: KPIs, trends, spikes, recurring issues, **possible root causes** (confirmed facts kept apart from hypotheses, always with ticket ids), **SLA risks** with escalation suggestions, and an **AI-generated management summary**.
 
 ## Project structure
 
 ```
 ticket_system/
 ├── app.py                      Streamlit dashboard (run this)
+├── pages/
+│   └── 2_Management_Dashboard.py  Week 5: analytics page (opens from the sidebar menu)
 ├── requirements.txt            Python packages needed
 ├── data/
 │   ├── tickets.csv             48 fictional raw tickets (input)
@@ -33,7 +36,10 @@ ticket_system/
 │   ├── classified_tickets.csv  Output of the classifier (read by the dashboard)
 │   ├── knowledge_base.csv      Week 4: 30 fictional help articles (28 active, 2 outdated)
 │   ├── knowledge_base.json     Week 4: same articles in JSON (both formats are supported)
-│   └── kb_test_tickets.csv     Week 4: 20 test tickets with expected articles and outcome
+│   ├── kb_test_tickets.csv     Week 4: 20 test tickets with expected articles and outcome
+│   ├── historical_tickets.csv  Week 5: 156 fictional historical tickets (Sep - Dec 2026)
+│   ├── history_answer_key.csv  Week 5: planted issue group per ticket (testing only)
+│   └── analytics_expected_results.json  Week 5: expected results written before testing
 ├── src/
 │   ├── ingest.py               Day 2: read CSV, validate fields
 │   ├── cleaner.py              Day 2: clean text, remove duplicates
@@ -45,17 +51,27 @@ ticket_system/
 │   ├── kb_ingest.py            Week 4: read + validate + clean knowledge base (CSV/JSON)
 │   ├── kb_search.py            Week 4: TF-IDF search, top 3 articles with scores
 │   ├── responder.py            Week 4: draft reply, sources, confidence, review rules
-│   └── response_store.py       Week 4: save Approved / Needs Changes / Escalated
+│   ├── response_store.py       Week 4: save Approved / Needs Changes / Escalated
+│   ├── make_history.py         Week 5: makes the historical dataset (fixed seed)
+│   ├── analytics.py            Week 5: load + check history, KPIs, trends, spikes, duplicates
+│   ├── text_tools.py           Week 5: TF-IDF helpers for comparing ticket texts
+│   ├── root_cause.py           Week 5: group similar tickets, confirmed findings + hypotheses
+│   ├── sla.py                  Week 5: SLA rules, at-risk / overdue, escalation suggestions
+│   └── insights.py             Week 5: AI-generated management summary and actions
 ├── notebooks/
 │   ├── day2_cleaning.ipynb     Step-by-step cleaning demo
 │   └── day3_classifier.ipynb   Step-by-step classifier demo and accuracy
 ├── tests/
 │   ├── run_tests.py            42 automatic tests (Week 3)
-│   └── run_kb_tests.py         48 automatic tests (Week 4)
+│   ├── run_kb_tests.py         48 automatic tests (Week 4)
+│   └── run_analytics_tests.py  54 automatic tests (Week 5)
 ├── docs/
 │   ├── category_and_priority_guide.md   Categories, priority rules, review rules
 │   ├── kb_retrieval_logic.md   Week 4: how search and draft replies work
-│   └── Week4_Testing_Report.docx  Week 4 testing report
+│   ├── Week4_Testing_Report.docx  Week 4 testing report
+│   ├── kpi_definitions.md      Week 5: dataset columns, KPIs, SLA rules, assumptions
+│   ├── analytics_logic.md      Week 5: how trends, root causes, SLA and summary work
+│   └── Week5_Testing_Report.docx  Week 5 testing report
 └── screenshots/                Put your screenshots here
 ```
 
@@ -219,6 +235,72 @@ Extra check on the 46 Week 3 sample tickets (not written for the knowledge base)
 - The checker for unsupported statements uses word lists. A promise worded in a new way may not be caught, so human review stays mandatory.
 - The knowledge base is small (30 articles), fictional and English only.
 
+## Week 5: Support analytics, root cause detection and SLA risk
+
+> The analytics only **suggest**. Root causes marked **Hypothesis** are possible causes, not facts. SLA predictions are estimates. The app never escalates, closes or changes a ticket.
+
+### How to open it
+
+Start the app as before (`streamlit run app.py`) and click **Management Dashboard** in the sidebar menu. The page reads `data/historical_tickets.csv`. No new packages are needed.
+
+### What the page shows
+
+| Part | What you see |
+|---|---|
+| KPIs | total, open, pending, closed, average resolution time, SLA compliance %, reopened %, overdue / at risk |
+| Trends | tickets per day / week / month, by category, by product, top subcategories, unusual spikes, problems growing in the last 4 weeks |
+| Recurring issues & root causes | top 5 groups of similar tickets; for each: ✅ confirmed findings and 💡 hypotheses with ticket ids; same complaint from many customers; likely duplicates; reopened tickets |
+| SLA risk & escalation | open tickets by risk with a recommended action and the reason; past resolution times; the SLA rules |
+| AI management summary | what is increasing, what needs attention now, possible reasons, recommended actions (download as Markdown) |
+| Data quality | rows with missing or inconsistent data and what the system did with them |
+
+Sidebar: report date ("today" for SLA), and filters for created date, category, priority, product and assigned team.
+
+### How it works (short)
+
+```
+historical_tickets.csv -> analytics.py -> KPIs, trends, spikes, duplicates
+                         (check data)  -> root_cause.py -> groups of similar tickets
+                                                         -> confirmed findings + hypotheses
+                                       -> sla.py        -> Met / Breached / On Track / At Risk / Overdue
+                                                         -> escalation suggestions
+                                       -> insights.py   -> management summary + actions
+```
+
+- **SLA rules:** Critical 4 h, High 24 h, Medium 72 h, Low 120 h, clock hours from creation. Open tickets are **At Risk** at 75 % of the time and **Overdue** after 100 %. Missing priority or wrong dates → **Unknown**.
+- **Grouping similar tickets:** the Week 4 TF-IDF idea on description + resolution notes, only inside the same category, then a merge pass.
+- **Confirmed vs hypothesis:** confirmed = counted from tickets, or written by an agent in the resolution notes ("Engineering confirmed ...", "Bug logged BUG-1123"). Hypothesis = guessed from a pattern (started suddenly, one product, a word many customers use, month end, many reopened, two groups growing together).
+- **AI summary:** written by rules from the calculated numbers and findings. No external AI API is used, so no data leaves the computer and no API key is needed.
+
+Full details: `docs/kpi_definitions.md` and `docs/analytics_logic.md`. To rebuild the dataset: `python -m src.make_history`.
+
+### Week 5 test results
+
+```bash
+python tests/run_analytics_tests.py
+```
+
+| Result | Count |
+|---|---|
+| Checks run | 54 |
+| Passed | 49 |
+| Known limits (documented) | 2 |
+| Skipped (need Streamlit installed) | 3 |
+| Failed | 0 |
+
+- Planted recurring problems found: 5 of 7 completely in one group; the other 2 were split because customers used different words ("charged twice", "double charge", "deducted two times").
+- All 51 confirmed findings and hypotheses were checked: every one points to tickets that really show the pattern.
+- SLA states match a separate hand calculation for all tickets.
+- The dataset and the expected results were made by the same person, so the real-world accuracy will be lower. See `docs/Week5_Testing_Report.docx`.
+
+### Week 5 limitations
+
+- Text grouping matches words, not meaning. Synonyms split one problem into two groups.
+- Hypotheses come from simple patterns. They point a person to where to look; they are not proof.
+- SLA uses clock hours and does not pause for Pending tickets, holidays or business hours.
+- "Increasing" and spike rules need a few weeks of history; with small filters they find little.
+- The dataset is small and made up, and the planted problems are cleaner than real life.
+
 ## Sample data
 
 `data/tickets.csv` has 48 fictional tickets: 42 normal ones across the five categories, plus 6 deliberately messy ones (a duplicate, a blank message, typos, a vague message, mixed topics, a missing date). After cleaning, 46 tickets remain and 2 are rejected.
@@ -243,4 +325,4 @@ All names are invented and all emails end in `@example.com`.
 
 ## Technology
 
-Python, pandas, Streamlit, difflib, re and math from the standard library (TF-IDF written by hand), Jupyter notebooks for development.
+Python, pandas, Streamlit (built-in charts, multi-page app), difflib, re and math from the standard library (TF-IDF written by hand), Jupyter notebooks for development.
